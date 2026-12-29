@@ -13,14 +13,14 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 | **Mã định danh Use Case** | UC-PROJ-01 |
 | **Tên Use Case** | Tạo dự án mới |
 | **Người tạo** | Project Manager - ProjectOS |
-| **Người cập nhất** | Project Manager - ProjectOS |
+| **Người cập nhật** | Project Manager - ProjectOS |
 | **Ngày tạo** | 2026-05-14 |
-| **Ngày cập nhất** | 2026-05-14 |
+| **Ngày cập nhật** | 2026-05-14 |
 | **Tác nhân chính** | Quản lý dự án (tài khoản ProjectOS đã đăng ký, vai trò Admin trong workspace) |
 | **Tác nhân phụ** | Notification Service, Authentication Service |
 | **Mô tả** | Khi một Quản lý dự án cần khởi tạo một sáng kiến mới, Quản lý dự án truy cập mục Dự án và tạo dự án mới bằng cách nhập thông tin chi tiết, thiết lập thời hạn và thêm thành viên nhóm. Use Case kết thúc khi dự án được tạo, tất cả thành viên được mời đều nhận được thông báo, và dự án xuất hiện trong danh sách dự án. |
-| **Điều kiện tiên quyết** | 1. Quản lý dự án đã đăng nhập ProjectOS với địa chỉ email đã được xác thực.\n2. Workspace đang hoạt động và Quản lý dự án có quyền "Tạo dự án".\n3. Không có dự án nào cùng tên tồn tại trong workspace (kiểm tra tính duy nhất của tên dự án). |
-| **Điều kiện kết quả** | 1. Bản ghi dự án được tạo trong bảng Projects với trạng thái='Hoạt động', thời điểm tạo, và Quản lý dự án là chủ sở hữu.\n2. Các thành viên nhóm được thêm vào bảng Project_Members với vai trò được gán tương ứng.\n3. Thông báo tạo dự án được gửi đến từng thành viên được mời qua email và thông báo trong ứng dụng trong vòng 60 giây.\n4. Dự án xuất hiện trong danh sách dự án của Quản lý dự án với trạng thái='Hoạt động'. |
+| **Điều kiện tiên quyết** | 1. Quản lý dự án đã đăng nhập ProjectOS với địa chỉ email đã được xác thực.<br>2. Workspace đang hoạt động và Quản lý dự án có quyền "Tạo dự án". |
+| **Điều kiện kết quả** | 1. Bản ghi dự án được tạo trong bảng Projects với trạng thái='Hoạt động', thời điểm tạo, và Quản lý dự án là chủ sở hữu.<br>2. Các thành viên nhóm được thêm vào bảng Project_Members với vai trò được gán tương ứng.<br>3. Thông báo tạo dự án được gửi đến từng thành viên được mời qua email và thông báo trong ứng dụng trong vòng 60 giây.<br>4. Dự án xuất hiện trong danh sách dự án của Quản lý dự án với trạng thái='Hoạt động'. |
 | **Mức ưu tiên** | Cao — tính năng cốt lõi; là điều kiện tiên quyết cho mọi hoạt động quản lý dự án phía sau (tạo công việc, báo cáo, phân bổ nguồn lực). |
 | **Tần suất sử dụng** | Ước tính ~50 dự án/ngày trên tất cả workspace; đỉnh điểm: ~15 dự án/giờ vào phiên lập kế hoạch đầu tuần (thứ Hai). |
 
@@ -113,14 +113,14 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 | **Mã định danh Use Case** | UC-TASK-01 |
 | **Tên Use Case** | Giao công việc cho thành viên nhóm |
 | **Người tạo** | Project Manager - ProjectOS |
-| **Người cập nhất** | Project Manager - ProjectOS |
+| **Người cập nhật** | Project Manager - ProjectOS |
 | **Ngày tạo** | 2026-05-14 |
-| **Ngày cập nhất** | 2026-05-14 |
+| **Ngày cập nhật** | 2026-05-14 |
 | **Tác nhân chính** | Quản lý dự án (dự án đang hoạt động với ít nhất một thành viên nhóm) |
 | **Tác nhân phụ** | Notification Service, Authentication Service |
 | **Mô tả** | Khi một Quản lý dự án xác định một hạng mục công việc cần được thực hiện bởi một thành viên nhóm cụ thể, Quản lý dự án tạo công việc trong dự án, giao cho thành viên phụ trách, đặt thời hạn và xác định mức ưu tiên. Use Case kết thúc khi công việc được tạo, được giao, và thành viên được giao nhận được thông báo về công việc mới. |
-| **Điều kiện tiên quyết** | 1. Quản lý dự án đã đăng nhập ProjectOS với một dự án đang hoạt động.\n2. Dự án có trạng thái='Hoạt động' và không bị lưu trữ.\n3. Có ít nhất một thành viên nhóm được phân công vào dự án với vai trò cho phép giao công việc (không phải 'Người quan sát').\n4. Thành viên nhóm được giao có trạng thái tài khoản đang hoạt động. |
-| **Điều kiện kết quả** | 1. Bản ghi công việc được tạo trong bảng Tasks với trạng thái='Cần làm', thành viên được giao, thời hạn và mức ưu tiên.\n2. Công việc xuất hiện trong danh sách công việc cá nhân của thành viên được giao (Công việc của tôi).\n3. Thông báo giao công việc được gửi đến thành viên được giao qua email và thông báo trong ứng dụng trong vòng 60 giây.\n4. Quản lý dự án nhìn thấy công việc trong bảng công việc của dự án. |
+| **Điều kiện tiên quyết** | 1. Quản lý dự án đã đăng nhập ProjectOS với một dự án đang hoạt động.<br>2. Dự án có trạng thái='Hoạt động' và không bị lưu trữ.<br>3. Có ít nhất một thành viên nhóm được phân công vào dự án với vai trò cho phép giao công việc (không phải 'Người quan sát').<br>4. Thành viên nhóm được giao có trạng thái tài khoản đang hoạt động. |
+| **Điều kiện kết quả** | 1. Bản ghi công việc được tạo trong bảng Tasks với trạng thái='Cần làm', thành viên được giao, thời hạn và mức ưu tiên.<br>2. Công việc xuất hiện trong danh sách công việc cá nhân của thành viên được giao (Công việc của tôi).<br>3. Thông báo giao công việc được gửi đến thành viên được giao qua email và thông báo trong ứng dụng trong vòng 60 giây.<br>4. Quản lý dự án nhìn thấy công việc trong bảng công việc của dự án. |
 | **Mức ưu tiên** | Cao — quy trình cốt lõi; là điều kiện tiên quyết cho theo dõi tiến độ và phối hợp nhóm. |
 | **Tần suất sử dụng** | Ước tính ~500 công việc/ngày toàn nền tảng; đỉnh điểm: ~80 công việc/giờ vào phiên lập kế hoạch sprint (thứ Hai và thứ Năm sáng). |
 
@@ -148,7 +148,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
   - 6-a. Quản lý dự án nhấn **Thêm nhiều người được giao**.
   - 6-b. Hệ thống hiển thị danh sách chọn nhiều thành viên dự án.
   - 6-c. Quản lý dự án chọn hai hoặc nhiều thành viên và nhấn **Xác nhận**.
-  - 6-d. Hệ thống cập nhật trường người được giao để hiển thị "[Thành viên A], [Thành viên B] + [N] người khác" → tiếp tục từ bước 8 của Quy trình chính.
+  - 6-d. Hệ thống cập nhật trường người được giao để hiển thị "[Thành viên A], [Thành viên B] + [N] người khác" → tiếp tục từ bước 7 của Quy trình chính.
 
 **UC-TASK-01.TT.2:** Giao công việc kèm công việc con
 
@@ -164,7 +164,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 **UC-TASK-01.NL.1:** Người được giao không phải thành viên dự án
 
 - **Kích hoạt:** Tại bước 10, hệ thống kiểm tra người được giao là thành viên đang hoạt động của dự án.
-- **Phản hồi:** Hệ thống hiển thị "Người được gào không phải là thành viên của dự án này. Vui lòng chọn thành viên hợp lệ hoặc thêm họ vào dự án trước."
+- **Phản hồi:** Hệ thống hiển thị "Người được giao không phải là thành viên của dự án này. Vui lòng chọn thành viên hợp lệ hoặc thêm họ vào dự án trước."
 - **Trạng thái cuối:** Không có bản ghi công việc nào được tạo. Quản lý dự án có thể chọn người được giao hợp lệ và gửi lại.
 
 **UC-TASK-01.NL.2:** Thời hạn đã qua
@@ -206,7 +206,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 
 - [CĐ-1] Công việc có hỗ trợ giao việc định kỳ (ví dụ: "mỗi thứ Hai lúc 9h sáng") không? | Người phụ trách: Product Team | Hạn: 2026-06-15 | Giải pháp: TBD.
 - [CĐ-2] Số lượng công việc con tối đa cho phép mỗi công việc là bao nhiêu? | Người phụ trách: Project Manager - ProjectOS | Hạn: 2026-05-25 | Giải pháp: TBD — gợi ý 20 làm mặc định.
-- [NOTE] Cảnh báo quá tải khối lượng công việc (NT.3) cần hiển thị trên trang hồ sơ người được giao — phối hợp với đội ngũ Frontend để triển khai widget "Tổng quan khối lượng công việc".
+- [NOTE] Cảnh báo quá tải khối lượng công việc (NL.3) cần hiển thị trên trang hồ sơ người được giao — phối hợp với đội ngũ Frontend để triển khai widget "Tổng quan khối lượng công việc".
 
 ---
 
@@ -220,12 +220,12 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
    - Điều kiện tiên quyết có thể kiểm chứng (không phải động lực chủ quan)
    - Điều kiện kết quả thể hiện thay đổi trạng thái hệ thống
    - Quy trình chính 10+ bước xen kẽ Tác nhân/Hệ thống
-   - 2 TA + 3-4 NT bao phủ các chế độ thất bại chính
+   - 2 quy trình thay thế (TT) + 4 ngoại lệ (NL) bao phủ các chế độ thất bại chính
    - Yêu cầu đặc biệt chỉ gồm yêu cầu phi chức năng
    - Ghi chú với CĐ bao gồm người phụ trách + hạn + giải pháp
 4. **Các pattern đáng học hỏi:**
-   - Pattern fallback bất đồng bộ (NT.4 trong cả 2 UC): tạo thành công nhưng thông báo lỗi — retry bất đồng bộ, không bao giờ chặn thao tác chính
-   - Kiểm tra ngưỡng khối lượng công việc khi giao (NT.3 trong UC-TASK-01): cảnh báo nhưng cho phép override, trao quyết định cuối cùng cho Quản lý dự án
-   - Xử lý xung đột concurrency cho trùng tên (TA.2 trong UC-PROJ-01)
-   - Pattern chọn nhiều người được giao (TA.1 trong UC-TASK-01) dùng cùng trường với định dạng hiển thị rõ ràng
+   - Pattern fallback bất đồng bộ (NL.4 trong cả 2 UC): tạo thành công nhưng thông báo lỗi — retry bất đồng bộ, không bao giờ chặn thao tác chính
+   - Kiểm tra ngưỡng khối lượng công việc khi giao (NL.3 trong UC-TASK-01): cảnh báo nhưng cho phép override, trao quyết định cuối cùng cho Quản lý dự án
+   - Xử lý xung đột concurrency cho trùng tên (TT.2 trong UC-PROJ-01)
+   - Pattern chọn nhiều người được giao (TT.1 trong UC-TASK-01) dùng cùng trường với định dạng hiển thị rõ ràng
    - Tham chiếu Business Rule bằng ID thay vì nhúng trực tiếp trong bước Quy trình chính

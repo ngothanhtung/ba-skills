@@ -1,6 +1,8 @@
 # Template Guide — How to Fill Each Field
 
-Detailed guidance for filling each of the 13 fields, with pass/fail examples in the ProjectOS domain.
+> Ví dụ trong tài liệu này viết bằng tiếng Anh để đối chiếu với thuật ngữ gốc. Kết quả giao cho người dùng mặc định bằng tiếng Việt, dùng tên trường và quy ước mã trong `templates/use-case-template.md`.
+
+Detailed guidance for the identification block (sections 1-3) and the 13 content fields (sections 4-16), with pass/fail examples in the ProjectOS domain.
 
 ## Table of Contents
 
@@ -163,8 +165,7 @@ Detailed guidance for filling each of the 13 fields, with pass/fail examples in 
 ```
 1. Project Manager has logged in to ProjectOS with a verified email address
 2. Project Manager has the "Create Project" permission in the workspace
-3. The project name does not duplicate an existing project name in the workspace
-4. Notification Service is available
+3. The workspace is active
 ```
 
 **Bad examples**:
@@ -310,14 +311,14 @@ Typical pattern: Actor → System → Actor → System…
 
 **Rules**:
 
-- ID format: `UC-XX.AC.N` (AC = Alternative Course)
+- ID format: `UC-XX.TT.N` (TT = quy trình thay thế, Alternative Course)
 - Each AC starts with: "At step Y of the Normal Course, if [condition], execute the alternative: …"
 - After the AC, state explicitly which step of the Normal Course to continue from
 
 **Good example** (ProjectOS):
 
 ```
-UC-PROJ-01.AC.1: Add team members from workspace directory
+UC-PROJ-01.TT.1: Add team members from workspace directory
 At step 5 of the Normal Course, if the Project Manager selects members from the workspace member directory:
 5a. System displays a searchable member directory with availability status.
 5b. Project Manager selects one or more members and clicks "Add Selected".
@@ -332,7 +333,7 @@ At step 5 of the Normal Course, if the Project Manager selects members from the 
 
 **Rules**:
 
-- ID format: `UC-XX.EX.N` (EX = Exception)
+- ID format: `UC-XX.NL.N` (NL = ngoại lệ, Exception)
 - Each exception needs 3 parts:
   1. **Trigger condition**: When the exception occurs
   2. **System response**: What the system does
@@ -351,7 +352,7 @@ At step 5 of the Normal Course, if the Project Manager selects members from the 
 **Good example** (ProjectOS):
 
 ```
-UC-PROJ-01.EX.2: Duplicate project name
+UC-PROJ-01.NL.2: Duplicate project name
 Trigger: At step 8, the system detects a project with the same name already exists in the workspace.
 Response: System displays "A project with this name already exists. Please enter a different project name."
 Final state: No project record is created. Project Manager can edit the name and resubmit.
@@ -430,13 +431,13 @@ Final state: No project record is created. Project Manager can edit the name and
 **Format**:
 
 ```
-[TBD-N] | Owner | Due Date | Resolution
+[CĐ-N] | Owner | Due Date | Resolution
 ```
 
 **Good example** (ProjectOS):
 
 ```
-- [TBD-1] Should sub-projects (nested hierarchy) be supported in phase 2? | Owner: Product Team | Due: 2026-06-01 | Resolution: TBD — deferred
-- [TBD-2] What is the maximum number of team members allowed per project? | Owner: Project Manager - ProjectOS | Due: 2026-05-25 | Resolution: TBD
+- [CĐ-1] Should sub-projects (nested hierarchy) be supported in phase 2? | Owner: Product Team | Due: 2026-06-01 | Resolution: TBD — deferred
+- [CĐ-2] What is the maximum number of team members allowed per project? | Owner: Project Manager - ProjectOS | Due: 2026-05-25 | Resolution: TBD
 - [NOTE] Project creation form must support drag-and-drop reordering of team members — coordinate with Frontend team
 ```

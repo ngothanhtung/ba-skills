@@ -2,7 +2,8 @@
 
 Sao chép mẫu bên dưới và thay thế các placeholder `{{...}}` bằng nội dung thực tế.
 
-Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuyên ngành, tránh viết tắt
+Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuyên ngành, tránh viết tắt.
+
 ---
 
 ## UC-[Số]-[Số]: {{Tên Use Case}}
@@ -12,9 +13,9 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 | **Mã định danh Use Case** | UC-[Số]-[Số] |
 | **Tên Use Case** | {{Động từ + Danh từ, ví dụ: Tạo dự án mới / Giao công việc}} |
 | **Người tạo** | {{Họ tên - Vai trò}} |
-| **Người cập nhất** | {{Họ tên - Vai trò}} |
+| **Người cập nhật** | {{Họ tên - Vai trò}} |
 | **Ngày tạo** | YYYY-MM-DD |
-| **Ngày cập nhất** | YYYY-MM-DD |
+| **Ngày cập nhật** | YYYY-MM-DD |
 | **Tác nhân chính** | {{vai trò cụ thể, ví dụ: Quản lý dự án / Thành viên nhóm / Quản trị viên}} |
 | **Tác nhân phụ** | {{các tác nhân hỗ trợ, ví dụ: Dịch vụ xác thực / Dịch vụ thông báo / Dịch vụ lịch}} |
 | **Mô tả** | {{2-3 câu: TẠI SAO tác nhân cần thực hiện + HỆ THỐNG làm gì + KẾT QUẢ đạt được}} |
@@ -142,5 +143,5 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 | --- | :--- | :--- |
 | Bản chất | Nhánh xử lý hợp lệ, có kế hoạch | Tình huống lỗi hoặc sự cố không mong muốn |
 | Kết quả cuối | Use Case vẫn hoàn thành mục tiêu | Use Case không thể hoàn thành mục tiêu |
-| Ví dụ | Người dùng hủy đặt hàng giữa chừng | Hệ thống mất kết nối cơ sở dữ liệu |
-| Xử lý | Quay về Quy trình chính hoặc kết thúc có kiểm soát | Thông báo lỗi, ghi log, hoặc chuyển sang Use Case xử lý lỗi |
+| Ví dụ | Người dùng chọn địa chỉ đã lưu thay vì nhập địa chỉ mới | Hệ thống mất kết nối cơ sở dữ liệu |
+| Xử lý | Quay về Quy trình chính hoặc hoàn thành mục tiêu theo đường khác | Thông báo lỗi, ghi log, hoặc chuyển sang Use Case xử lý lỗi |

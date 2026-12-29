@@ -1,7 +1,9 @@
 {
   "name": "ba-skills",
   "description": "Bộ skill tiếng Việt cho BA/PM/PO: Discovery, PRD, User Story, Use Case, SRS, Test Case và rà soát CSDL",
-  "version": "2.0.0",
+  "version": "2.0.1",
+  "homepage": "https://github.com/ngothanhtung/ba-skills",
+  "repository": "https://github.com/ngothanhtung/ba-skills",
   "author": { "name": "Ngo Thanh Tung" },
   "license": "MIT",
   "keywords": ["business-analysis", "prd", "user-story", "use-case", "srs", "test-case", "vietnamese"]

@@ -18,7 +18,7 @@ Chạy trong Claude Code:
 | `ba-pd-writer`                             | Khám phá và đánh giá ý tưởng, chuẩn bị 6 đầu vào cho PRD              |
 | `ba-prd-writer`                            | Viết hoặc bổ sung PRD                                                 |
 | `ba-user-story-acceptance-criteria-writer` | Viết, rà soát, chia nhỏ User Story và Acceptance Criteria             |
-| `ba-use-case-writer`                       | Viết đặc tả Use Case theo template 13 trường (kết quả bằng tiếng Anh) |
+| `ba-use-case-writer`                       | Viết đặc tả Use Case theo template 13 trường                           |
 | `ba-srs-writer`                            | Viết hoặc rà soát SRS                                                 |
 | `ba-test-case-writer`                      | Sinh test case chức năng và ma trận bao phủ                           |
 | `ba-rdbms-integrity-reviewer`              | Rà soát thiết kế CSDL quan hệ và tính toàn vẹn dữ liệu                |

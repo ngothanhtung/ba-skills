@@ -12,7 +12,7 @@
 | ☐ | **Out-of-scope liệt kê rõ ràng** | Bảng In-scope/Out-of-scope không được trống, Out-scope ≥ 1 mục |
 | ☐ | **Mỗi FR P0/P1 có User Story trong RTM** | Đọc Section 8 (RTM), kiểm tra mỗi FR P0/P1 có cột User Story điền đầy đủ |
 | ☐ | **Mỗi User Story có ≥ 3 AC Given-When-Then** | Ít nhất 3 AC: Happy Path, Edge Case, Error Path — mỗi AC phải có đủ 3 dòng Given/When/Then |
-| ☐ | **Giả định được đánh dấu** | CTRL+F "[GIẢ ĐỊNH:" — mọi giả định phải xuất hiện ở đây, không đ��ợc lẫn trong nội dung chính |
+| ☐ | **Giả định được đánh dấu** | CTRL+F "[GIẢ ĐỊNH:" — mọi giả định phải xuất hiện ở đây, không được lẫn trong nội dung chính |
 
 ---
 

@@ -1,12 +1,12 @@
 ---
 name: ba-use-case-writer
 description: |
-  Sinh đặc tả Use Case (Use Case) theo template 13 trường chuẩn Karl Wiegers / IIBA. Kích hoạt khi: "write a use case", "viết use case", "Use Case specification", "split into Use Cases", "review Use Case", dán BRD/PRD yêu cầu chuyển thành Use Case. Tuân thủ Cockburn's guidelines (coffee-break test, goal levels) + checklist 20 điểm. Output: English Markdown 13 trường. KHÔNG dùng cho Agile User Story, PRD/SRS, hay UML diagram.
+  Sinh đặc tả Use Case theo template 13 trường chuẩn Karl Wiegers / IIBA. Kích hoạt khi: "write a use case", "viết use case", "Use Case specification", "split into Use Cases", "review Use Case", dán BRD/PRD yêu cầu chuyển thành Use Case. Tuân thủ Cockburn's guidelines (coffee-break test, goal levels) + checklist 20 điểm. Kết quả: Markdown 13 trường bằng tiếng Việt (hoặc ngôn ngữ người dùng yêu cầu). KHÔNG dùng cho Agile User Story, PRD/SRS, hay UML diagram.
 ---
 
 # Use Case Writer
 
-Giúp IT Business Analyst phân tích và viết Use Case (Use Case) theo template 13 trường chuẩn
+Giúp IT Business Analyst phân tích và viết Use Case theo template 13 trường chuẩn
 **Karl Wiegers / IIBA**, tham chiếu Alistair Cockburn's "Writing Effective Use Cases".
 
 ---
@@ -20,11 +20,11 @@ Giúp IT Business Analyst phân tích và viết Use Case (Use Case) theo templa
 
 ## Nguyên tắc output
 
-1. **Định dạng**: Markdown, bố cục bảng 2 cột.
+1. **Định dạng**: Markdown theo `templates/use-case-template.md`: bảng 2 cột cho phần thông tin chung, các mục riêng cho quy trình.
 2. **Chế độ**: Tuần tự — viết **từng nhóm 1**, **dừng và hỏi người dùng xác nhận** trước khi tiếp. Không dump full Use Case cùng lúc trừ khi người dùng yêu cầu.
-3. **Viết 100% Tiếng Việt**, chỉ giữ lại thuật ngữ Tiếng Anh
+3. **Ngôn ngữ**: Mặc định viết tiếng Việt, chỉ giữ thuật ngữ chuyên ngành tiếng Anh. Nếu người dùng yêu cầu ngôn ngữ khác thì theo người dùng. Một số tài liệu tham khảo có ví dụ tiếng Anh; chỉ lấy quy tắc, không lấy ngôn ngữ của ví dụ.
 4. Tránh viết tắt.
-5. Tham chiếu đến @
+5. Thông tin chưa có nguồn thì ghi vào "Ghi chú và vấn đề mở" dạng `[CĐ-N]`, không tự đặt số liệu hay quy tắc.
 
 ---
 
@@ -96,56 +96,35 @@ Nếu step không có actor lẫn UI → đó là design detail, không thuộc 
 ### Kết quả đầu ra của Bước 2
 
 - **Chế độ A**: Xác nhận phạm vi bằng 1 câu, hỏi người dùng xác nhận trước Bước 3
-  > "Scope confirmed: user-goal level. Primary actor: [X]. Goal: [Y]. System boundary: [Z]. Confirm to proceed?"
+  > "Phạm vi: mức mục tiêu người dùng. Tác nhân chính: [X]. Mục tiêu: [Y]. Ranh giới hệ thống: [Z]. Bạn xác nhận để tôi viết tiếp?"
 - **Chế độ B**: Bảng danh sách Use Case:
 
 ```text
-| Use Case ID | Use Case Name            | Primary Actor      | Priority |
+| Mã Use Case | Tên Use Case             | Tác nhân chính     | Ưu tiên  |
 |-------------|-------------------------|--------------------|----------|
-| UC-01       | Create new project      | Project Manager    | High     |
-| UC-02       | Assign task to member   | Project Manager    | High     |
+| UC-PROJ-01  | Tạo dự án mới           | Quản lý dự án      | Cao      |
+| UC-TASK-01  | Giao công việc          | Quản lý dự án      | Cao      |
 ```
 
-→ Hỏi: "Which Use Case to write in detail first?"
+→ Hỏi: "Bạn muốn viết chi tiết Use Case nào trước?"
 
 ---
 
 ## Bước 3 — Viết Use Case (13 trường, theo nhóm)
 
-Template:
+Đọc và sao chép cấu trúc từ `templates/use-case-template.md`. Đây là nguồn duy nhất cho tên trường, bố cục và quy ước mã, để mọi Use Case trong cùng dự án có hình thức giống nhau.
 
-```markdown
-| **Use Case ID:**           | UC-XX-YY                              |
-| **Use Case Name:**         | [Verb + Object]                       |
-| **Created By:**            |              | **Last Updated By:** |        |
-| **Date Created:**          |              | **Date Last Updated:** |        |
-
-| **Actor:**                 | Primary / Secondary                   |
-| **Description:**           | [WHY + WHAT + OUTCOME]                |
-| **Preconditions:**         | 1. ... 2. ...                         |
-| **Postconditions:**        | 1. ... 2. ...                         |
-| **Priority:**              | High / Medium / Low                   |
-| **Frequency of Use:**      | [X times / unit time]                 |
-| **Normal Course of Events:** | 1. Actor... 2. System...           |
-| **Alternative Courses:**   | UC-XX-YY.AC.1: [name]                |
-| **Exceptions:**           | UC-XX-YY.EX.1: [name]                |
-| **Includes:**              | UC-AA-BB                              |
-| **Special Requirements:**   | [NFR: perf, security…]                |
-| **Assumptions:**           | 1. ...                                |
-| **Notes and Issues:**      | TBD-1: [open] / Owner / Due           |
-```
-
-Template copy tại `assets/uc-template.md`.
+13 trường nội dung: Tác nhân, Mô tả, Điều kiện tiên quyết, Điều kiện kết quả, Mức ưu tiên, Tần suất sử dụng, Quy trình chính, Quy trình thay thế, Ngoại lệ, Bao gồm, Yêu cầu đặc biệt, Giả định, Ghi chú và vấn đề mở. Phần định danh (mã, tên, người tạo, ngày) đứng trước 13 trường này.
 
 ### 5 nhóm — viết tuần tự, dừng sau mỗi nhóm
 
 | Nhóm | Nội dung | Xác nhận |
 |------|----------|----------|
-| **Nhóm 1** | ID, Name, History, Actor, Description | "Nhóm 1 done. Confirm preconditions + priority?" |
-| **Nhóm 2** | Preconditions, Postconditions, Priority, Frequency | "Nhóm 2 done. Confirm Normal Course?" |
-| **Nhóm 3** | Normal Course of Events (happy path) | "Nhóm 3 done. Confirm Alternative + Exceptions?" |
-| **Nhóm 4** | Alternative Courses + Exceptions | "Nhóm 4 done. Confirm final group?" |
-| **Nhóm 5** | Includes, Special Requirements, Assumptions, Notes | "All done. Run 20-point validation?" |
+| **Nhóm 1** | ID, Name, History, Actor, Description | "Xong nhóm 1. Bạn xác nhận để viết tiếp điều kiện và mức ưu tiên?" |
+| **Nhóm 2** | Preconditions, Postconditions, Priority, Frequency | "Xong nhóm 2. Bạn xác nhận để viết tiếp Quy trình chính?" |
+| **Nhóm 3** | Normal Course of Events (happy path) | "Xong nhóm 3. Bạn xác nhận để viết tiếp quy trình thay thế và ngoại lệ?" |
+| **Nhóm 4** | Alternative Courses + Exceptions | "Xong nhóm 4. Bạn xác nhận để viết nhóm cuối?" |
+| **Nhóm 5** | Includes, Special Requirements, Assumptions, Notes | "Đã viết xong." Sau đó chạy Bước 4 luôn, không cần hỏi |
 
 ### Cách điền từng trường
 
@@ -175,9 +154,9 @@ Template copy tại `assets/uc-template.md`.
 - ✅ "1. Project Manager clicks 'Create Project'. 2. System displays the project creation form. 3. Project Manager fills in project details and clicks 'Save'."
 - ❌ "1. If Project Manager has admin role, show all options; otherwise show limited options…" (branching nhúng)
 
-**Alternative Courses**: Đường đi khác nhưng **vẫn dẫn đến thành công**. Format: `UC-XX.AC.N: At step Y, if [condition], execute: …`
+**Alternative Courses**: Đường đi khác nhưng **vẫn dẫn đến thành công**. Định dạng: `UC-XX-YY.TT.N`, mở đầu bằng "Tại bước Y, nếu [điều kiện]" và ghi rõ bước quay về.
 
-**Exceptions**: Trường hợp **thất bại** (lỗi, validation fail, timeout). Format: `UC-XX.EX.N`. Mỗi exception cần: trigger + system response + final state.
+**Exceptions**: Trường hợp **thất bại** (lỗi, validation fail, timeout). Định dạng: `UC-XX-YY.NL.N`. Mỗi exception cần: trigger + system response + final state.
 
 **Includes**: Use Case con được gọi bởi Use Case hiện tại. Ví dụ: Use Case "Enroll" includes Use Case "Process payment".
 
@@ -185,7 +164,7 @@ Template copy tại `assets/uc-template.md`.
 
 **Assumptions**: Giả định trong phân tích. Khác với Precondition — precondition là hard requirement; assumption là belief chưa verified.
 
-**Notes and Issues**: Định dạng TBD `[TBD-N] | Owner | Due | Resolution]`
+**Notes and Issues**: Định dạng `[CĐ-N] câu hỏi | Người phụ trách | Hạn | Giải pháp`. Chưa biết người phụ trách hoặc hạn thì ghi "Chưa xác định".
 
 ---
 

@@ -7,12 +7,12 @@ Hai loại tài liệu này thường bị nhầm lẫn. Bảng dưới làm rõ
 | Tiêu chí | PRD (Product Requirements Document) | SRS (Software Requirements Specification) |
 | :--- | :--- | :--- |
 | **Định nghĩa** | Tài liệu mô tả sản phẩm từ góc nhìn nghiệp vụ | Tài liệu đặc tả hệ thống từ góc nhìn kỹ thuật |
-| **Người viết chính** | BA / PO / PM | Dev Lead / System Architect |
+| **Người viết chính** | BA / PO / PM | BA / System Analyst, phối hợp Dev Lead |
 | **Người đọc chính** | Đội ngũ phát triển, kiểm thử viên, stakeholder | Lập trình viên, kiểm thử viên, devops |
-| **Ngôn ngữ** | Nghiệp vụ — "hệ thống phải LÀM GÌ" | Kỹ thuật — "hệ thống sẽ TRIỂN KHAI thế nào" |
-| **Mức độ chi tiết** | Mức nghiệp vụ (what) | Mức kỹ thuật (how) |
+| **Ngôn ngữ** | Nghiệp vụ — "hệ thống phải LÀM GÌ" | Kỹ thuật — "hệ thống phải ĐÁP ỨNG CHÍNH XÁC điều gì" |
+| **Mức độ chi tiết** | Mức nghiệp vụ (what) | Mức hệ thống: hành vi, contract, dữ liệu, giới hạn |
 | **Thời điểm** | Đầu dự án, trước khi thiết kế | Sau khi có PRD, trước khi code |
-| **Cập nhật** | Khi yêu cầu nghiệp vụ thay đổi | Khi thiết kế kỹ thuật thay đổi |
+| **Cập nhật** | Khi yêu cầu nghiệp vụ thay đổi | Khi PRD hoặc contract hệ thống thay đổi |
 
 ## Ví dụ song song — cùng một yêu cầu
 
@@ -37,16 +37,18 @@ Hai loại tài liệu này thường bị nhầm lẫn. Bảng dưới làm rõ
 > ```
 >
 > Response: Momo QR URL + transaction ID.
-> Webhook: `POST /api/payments/momo/callback` — validate checksum (HMAC-SHA256), update order status in PostgreSQL `orders` table, emit event `order.paid` to message queue.
-> Email: trigger via async job queue (Redis) → SendGrid API.
+> Webhook: `POST /api/payments/momo/callback` — từ chối thông báo có chữ ký không hợp lệ; thông báo hợp lệ chuyển đơn hàng sang "Đã thanh toán"; nhận trùng thông báo không ghi nhận thanh toán hai lần.
+> Email: gửi xác nhận sau khi trạng thái đơn được cập nhật; lỗi gửi email không làm đổi trạng thái đơn.
 
-**→ Đây là nội dung cho SRS.**
+**→ Đây là nội dung cho SRS.** Lựa chọn như PostgreSQL, Redis hay SendGrid thuộc tài liệu thiết kế kiến trúc (ADD), trừ khi đã được xác nhận là ràng buộc.
 
 ## Quy tắc phân tách
 
 Một câu mô tả thuộc **PRD** nếu trả lời được câu hỏi "**WHAT** does the system do?" (Hệ thống làm gì cho ai, kết quả gì?).
 
-Một câu mô tả thuộc **SRS** nếu trả lời được câu hỏi "**HOW** does the system do it?" (Triển khai bằng công nghệ gì, kiến trúc ra sao, interface nào?).
+Một câu mô tả thuộc **SRS** nếu làm rõ yêu cầu đó tới mức Dev và QA đối chiếu được (Dữ liệu nào, contract nào, giới hạn và kết quả lỗi ra sao?).
+
+Một câu mô tả thuộc **ADD** nếu nói về cách xây dựng (công nghệ, kiến trúc, cách tổ chức lưu trữ).
 
 ## Dấu hiệu nhận biết nội dung sai vị trí
 
@@ -77,7 +79,7 @@ Mô tả tính năng cho  → PRD
 BA/PO/PM hiểu        → (mọi người)
                       
 Mô tả để Dev code    → SRS
-API, DB, arch         → (chỉ Dev/QA)
+API, dữ liệu, lỗi    → (chỉ Dev/QA)
 
 Cả hai đều cần?      → Viết PRD trước,
 Nhận diện cách phân   → sau đó chuyển thành SRS
@@ -95,4 +97,4 @@ người-hệ thống      →  dùng ba-use-case-writer)
 ## Tóm tắt bằng một câu
 
 - **PRD** trả lời: "Sản phẩm này giải quyết vấn đề gì, cho ai, kết quả đo lường thế nào?"
-- **SRS** trả lời: "Hệ thống được xây dựng với kiến trúc gì, interface nào, database thế nào?"
+- **SRS** trả lời: "Hệ thống phải hành xử chính xác ra sao, trao đổi dữ liệu gì, trong giới hạn nào?"

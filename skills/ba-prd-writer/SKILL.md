@@ -20,7 +20,7 @@ Hỗ trợ BA/PM/PO soạn thảo PRD chuẩn, rõ ràng, có thể truy xuất 
 | :----------- | :-------------------------------------------------- | :-------------------------------------- |
 | **Mục đích** | Mô tả sản phẩm từ góc nhìn nghiệp vụ                | Mô tả hệ thống từ góc nhìn kỹ thuật     |
 | **Viết cho** | BA / PM / PO                                        | Dev / QA                                |
-| **Nội dung** | Nghiệp vụ, quy trình, kết quả mong đợi              | Kiến trúc, interface, data model        |
+| **Nội dung** | Nghiệp vụ, quy trình, kết quả mong đợi              | Hành vi, contract giao diện, dữ liệu    |
 | **Ví dụ**    | "Hệ thống gửi email xác nhận khi đơn hàng được tạo" | "POST /api/orders → 200 + JSON payload" |
 
 Tham khảo chi tiết: [prd-vs-srs.md](./references/prd-vs-srs.md).

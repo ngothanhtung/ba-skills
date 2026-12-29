@@ -1,13 +1,13 @@
 # Quality Checklist — Product Discovery
 
 **Scoring:** ✅ pass (đầy đủ) / ⚠️ partial (thiếu một phần) / ❌ fail (chưa có / sai)
-**Ngưỡng bàn giao:** ≥ 13/15 ✅
+**Ngưỡng bàn giao:** ≥ 13/15 ✅ và tất cả mục `[CRITICAL]` phải đạt. Mục 8 không tính điểm nhưng vẫn bắt buộc.
 
 ---
 
 ## 1. Problem Framing (/3)
 
-- [ ] **1.1 Problem Statement** — Mô tả rõ: (a) vấn đề là gì, (b) ai gặp, (c) hậu quả?
+- [ ] **[CRITICAL] 1.1 Problem Statement** — Mô tả rõ: (a) vấn đề là gì, (b) ai gặp, (c) hậu quả?
   - ✅ đầy đủ / ⚠️ thiếu 1 yếu tố / ❌ mơ hồ hoặc nhầm với giải pháp
 
 - [ ] **1.2 Pain Point Mapping** — Mỗi pain point có đánh giá: Severity, Frequency, Scope?
@@ -32,8 +32,8 @@
 - [ ] **3.1 Business Value** — Giá trị kinh doanh được mô tả (định lượng nếu có)?
   - ✅ định lượng rõ / ⚠️ định tính mơ hồ / ❌ không có
 
-- [ ] **3.2 Assumptions marked** — Các giả định được đánh dấu `[GIẢ ĐỊNH: ...]` rõ ràng?
-  - ✅ ≥ 1 assumption được đánh dấu / ⚠️ có nhưng không rõ / ❌ không có
+- [ ] **[CRITICAL] 3.2 Assumptions marked** — Các giả định được đánh dấu `[GIẢ ĐỊNH: ...]` rõ ràng?
+  - ✅ mọi giả định được đánh dấu, hoặc ghi rõ không có giả định / ⚠️ đánh dấu không rõ / ❌ có giả định chưa đánh dấu
 
 ## 4. Business Solution Options (/2)
 
@@ -56,20 +56,20 @@
 - [ ] **6.1 Impact/Effort Matrix** — Có matrix 2x2 hoặc scoring (ICE/RICE)?
   - ✅ có matrix rõ / ⚠️ sơ sài / ❌ không có
 
-- [ ] **6.2 Go/No-Go** — Có kết luận rõ ràng (Go / No-Go / Conditional)?
+- [ ] **[CRITICAL] 6.2 Go/No-Go** — Có kết luận rõ ràng (Go / No-Go / Conditional)?
   - ✅ rõ ràng + lý do / ⚠️ mơ hồ / ❌ không có
 
 ## 7. PRD Kickoff Package (/1)
 
-- [ ] **7.1 PRD Kickoff Package** — Đủ 6 inputs cho ba-prd-writer (tên, mục đích, đối tượng, in-scope, out-of-scope, ràng buộc)?
+- [ ] **[CRITICAL] 7.1 PRD Kickoff Package** — Đủ 6 inputs cho ba-prd-writer (tên, mục đích, đối tượng, in-scope, out-of-scope, ràng buộc)?
   - ✅ đầy đủ 6 / ⚠️ 4-5 / ❌ < 4
 
 ## 8. Overall Quality (/0)
 
-- [ ] **8.1 No tech specs in discovery** — Không có chi tiết triển khai kỹ thuật (API, database, UI components)?
+- [ ] **[CRITICAL] 8.1 No tech specs in discovery** — Không có chi tiết triển khai kỹ thuật (API, database, UI components)?
   - ✅ sạch / ❌ có chi tiết kỹ thuật lẫn trong
 
-- [ ] **8.2 No unmarked assumptions** — Không có giả định ngầm (tất cả assumption đều được đánh dấu)?
+- [ ] **[CRITICAL] 8.2 No unmarked assumptions** — Không có giả định ngầm (tất cả assumption đều được đánh dấu)?
   - ✅ không có ngầm / ❌ có giả định ngầm
 
 ---
@@ -87,4 +87,4 @@
 | 7. PRD Kickoff Package | 1 | __/1 |
 | **Tổng** | **15** | **__/15** |
 
-**Ngưỡng bàn giao:** ✅ Đạt nếu ≥ 13/15
+**Ngưỡng bàn giao:** ✅ Đạt nếu ≥ 13/15 và tất cả mục `[CRITICAL]` đạt

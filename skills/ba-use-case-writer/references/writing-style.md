@@ -151,7 +151,7 @@ Sub-numbering theo step gốc + chữ cái:
 
 ### Exception
 
-Format: `UC-XX.EX.N` (đánh số độc lập, không gắn step).
+Format: `UC-XX.NL.N` (đánh số độc lập, không gắn step).
 
 ### Preconditions / Postconditions
 

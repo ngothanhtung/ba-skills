@@ -1,5 +1,7 @@
 # Quality Checklist — 20 Points to Validate a Use Case
 
+> Ví dụ trong tài liệu này viết bằng tiếng Anh để đối chiếu với thuật ngữ gốc. Kết quả giao cho người dùng mặc định bằng tiếng Việt, dùng tên trường và quy ước mã trong `templates/use-case-template.md`.
+
 Run this checklist BEFORE handing over a UC. Each item has: definition, how to check, pass/fail examples.
 
 ## How to use
@@ -121,7 +123,7 @@ Run this checklist BEFORE handing over a UC. Each item has: definition, how to c
 **Pass**: "~500 tasks/day platform-wide; peak ~80/hour during sprint planning sessions"
 **Fail**: "Frequent", "Often during Monday mornings" (no volume)
 
-⚠️ Acceptable: "TBD — awaiting analytics data from ops team" + logged in Notes as [TBD-N]
+⚠️ Acceptable: "TBD — awaiting analytics data from ops team" + logged in Notes as [CĐ-N]
 
 ---
 
@@ -243,7 +245,7 @@ Run this checklist BEFORE handing over a UC. Each item has: definition, how to c
 
 **How to check**: Does each Alternative Course have:
 
-- ID format `UC-XX.AC.N`
+- ID format `UC-XX.TT.N`
 - Opening sentence: "At step Y of the Normal Course, if [condition]..."
 - Sub-steps numbered 5a, 5b...
 - Closing sentence: "continue from step Z of the Normal Course"
@@ -251,7 +253,7 @@ Run this checklist BEFORE handing over a UC. Each item has: definition, how to c
 **Pass**:
 
 ```
-UC-PROJ-01.AC.1: Create project with initial team members from directory
+UC-PROJ-01.TT.1: Create project with initial team members from directory
 At step 5 of the Normal Course, if the Project Manager selects members from the workspace member directory:
 5a. System displays a searchable member directory.
 5b. Project Manager selects members and clicks Add.
@@ -275,7 +277,7 @@ AC1: If Project Manager adds members from the workspace directory, they can do s
 **Pass**:
 
 ```
-UC-PROJ-01.EX.2: Duplicate project name mid-creation
+UC-PROJ-01.NL.2: Duplicate project name mid-creation
 Trigger: At step 8, the system detects a project with the same name already exists in the workspace.
 Response: System displays "A project with this name already exists. Please enter a different project name."
 Final state: No project record is created. Project Manager can edit the name and resubmit.
@@ -368,5 +370,5 @@ After checking all 20 items, output the report in this format:
 | C20 | Special Req non-functional | ✅ | |
 
 **Summary**: 19/20 ✅ + 1 ⚠️. UC is ready for stakeholder review.
-**Follow-up**: C8 — Frequency of Use awaiting analytics data from the ops team [TBD-3].
+**Follow-up**: C8 — Frequency of Use awaiting analytics data from the ops team [CĐ-3].
 ```

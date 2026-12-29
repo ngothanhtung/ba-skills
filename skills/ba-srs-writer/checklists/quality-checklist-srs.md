@@ -13,7 +13,7 @@ Nếu chỉ rà soát, báo vấn đề và đề xuất; không sửa nguồn. 
 ## Phần 1: Nguồn và truy vết
 
 - [ ] **1.1 — Mã và nguồn:** Mỗi yêu cầu có mã duy nhất, ổn định và nguồn xác định được đến tài liệu/phiên bản/mục hoặc lời mô tả được cung cấp. Chấp nhận FR, NFR, US/AC, UC, chính sách hoặc contract đã xác nhận; không đòi FR giả khi thiếu PRD.
-- [ ] **1.2 — Bao phủ nguồn:** RTM thể hiện mọi yêu cầu nguồn trong phạm vi, kể cả các luồng thay thế/ngoại lệ và AC. Mục chưa bao phủ có lý do/câu hỏi; chỉ ghi Đạt khi hết khoảng trống hoặc có xác nhận loại khỏi phạm vi.
+- [ ] **1.2 — Bao phủ nguồn:** Phần truy vết thể hiện mọi yêu cầu nguồn trong phạm vi, kể cả các luồng thay thế/ngoại lệ và AC; nguồn đã đủ được gộp một dòng. Mục chưa bao phủ có lý do/câu hỏi; chỉ ghi Đạt khi hết khoảng trống hoặc có xác nhận loại khỏi phạm vi.
 - [ ] **1.3 — Truy ngược:** Mọi yêu cầu SRS về hành vi, dữ liệu, giao diện, NFR và ràng buộc đều truy được về nguồn. Yêu cầu suy ra có lập luận và xác nhận; mã đề xuất phân biệt với mã gốc. Liên kết trong RTM khớp nội dung, không chỉ có tên mã.
 
 ---
@@ -23,7 +23,7 @@ Nếu chỉ rà soát, báo vấn đề và đề xuất; không sửa nguồn. 
 - [ ] **2.1 — Hành vi kiểm chứng được:** Mỗi yêu cầu chức năng có vai trò/quyền, điều kiện trước, sự kiện, kết quả và trạng thái sau rõ ràng. Tách các nghĩa vụ có thể kiểm tra riêng; bao phủ điều kiện biên, lỗi và quy tắc bắt buộc từ nguồn.
 - [ ] **2.2 — Contract khi có giao tiếp:** Định danh giao diện, bên gửi/nhận, dữ liệu vào/ra, kiểu/định dạng, trường bắt buộc và ràng buộc đủ để đối chiếu. Dùng schema của contract đã xác nhận; không áp đặt cấu trúc `data + meta`. HTTP method/path/status chỉ áp dụng khi dùng HTTP; message/file/device dùng định dạng tương ứng.
 - [ ] **2.3 — Kết quả lỗi:** Từng lỗi liên quan có điều kiện gây lỗi, thông tin/mã trả về theo contract và ảnh hưởng dữ liệu/trạng thái. Xác nhận xử lý thiếu quyền, gián đoạn, yêu cầu trùng/lệch thứ tự khi liên quan; phần chưa có quy tắc là câu hỏi, không tự đặt retry/timeout. Thao tác tạo hoặc đổi dữ liệu nêu rõ cách nhận biết yêu cầu gửi lại và kết quả khi lần đầu đã thành công, đang xử lý, đã thất bại; người gửi lại không nhận lỗi xung đột do chính bản ghi của mình.
-- [ ] **2.4 — Dữ liệu khi có:** Thuộc tính, ý nghĩa, kiểu logic, miền giá trị, quan hệ và ràng buộc dữ liệu khớp nguồn. Chính sách truy cập/lưu giữ dữ liệu có nguồn khi áp dụng. Schema lưu trữ và index chỉ tham chiếu khi là ràng buộc đã xác nhận, không bắt buộc để hoàn thành SRS.
+- [ ] **2.4 — Dữ liệu khi có:** Thuộc tính có quy tắc nêu đủ ý nghĩa, kiểu logic, miền giá trị, quan hệ và ràng buộc khớp nguồn; thuộc tính hiển nhiên chỉ cần kể tên. Chính sách truy cập/lưu giữ dữ liệu có nguồn khi áp dụng. Schema lưu trữ và index chỉ tham chiếu khi là ràng buộc đã xác nhận, không bắt buộc để hoàn thành SRS.
 - [ ] **2.5 — Nhất quán:** Hành vi, contract, dữ liệu và NFR dùng cùng thuật ngữ/quy tắc; định nghĩa dùng chung có một nơi chính và tham chiếu hợp lệ. Không có kết quả thành công/lỗi mâu thuẫn giữa các phần.
 
 ---

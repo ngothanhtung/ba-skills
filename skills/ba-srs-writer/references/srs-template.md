@@ -24,14 +24,19 @@ Quy tắc dùng cho nhiều yêu cầu, nếu có:
 
 - **QT-01:** [Quy tắc]
 
-### SRS-01: [Tên yêu cầu]
+### Yêu cầu đơn giản
+
+Chỉ hiển thị hoặc lấy dữ liệu, không có quy tắc riêng: mỗi yêu cầu một dòng.
+
+- **SRS-01 [Tên]** ([nguồn]): [hiển thị gì, lọc và sắp xếp theo gì, khi trống thì sao]
+
+### SRS-02: [Yêu cầu có quy tắc hoặc làm thay đổi dữ liệu]
 
 [Một câu: hệ thống phải làm gì, quan sát được.]
 
 - **Nguồn:** [FR / US / AC / UC] | **Ưu tiên:** [Theo nguồn]
 - **Ai, khi nào:** [Vai trò và quyền; sự kiện kích hoạt; trạng thái trước đó]
 - **Kết quả:** [Dữ liệu và trạng thái thay đổi; điều người dùng nhận được]
-- **Liên quan:** [Mã giao diện, dữ liệu, NFR]
 
 **Thứ tự kiểm tra** (dừng ở lỗi đầu tiên; khi bị từ chối, dữ liệu giữ nguyên trừ khi ghi khác):
 
@@ -39,12 +44,12 @@ Quy tắc dùng cho nhiều yêu cầu, nếu có:
 | --- | --- | --- | --- |
 | 1 | [Điều kiện] | [Mã] | [Lý do và bước tiếp theo] |
 
-**Kịch bản:**
+**Kịch bản** (chỉ điều bảng trên chưa nói: luồng chính, đúng mốc, nhiều thao tác cùng lúc):
 
 | Kịch bản | Điều kiện | Kết quả mong đợi |
 | --- | --- | --- |
 | [Luồng chính, AC-01] | [...] | [...] |
-| [Biên / lỗi / thiếu quyền] | [...] | [...] |
+| [Đúng mốc / cùng lúc] | [...] | [...] |
 
 **Yêu cầu gửi lại** (chỉ khi thao tác tạo hoặc đổi dữ liệu; cùng một người bấm hai lần, mất kết nối, tải lại trang):
 
@@ -53,18 +58,17 @@ Quy tắc dùng cho nhiều yêu cầu, nếu có:
 - **Lần đầu đang xử lý:** [Hai yêu cầu đến đúng cùng lúc thì chỉ một được xử lý; kết quả của lần kia khi lần đầu thành công, bị từ chối, gặp lỗi kỹ thuật; hệ thống sập giữa chừng thì thoát khỏi "đang xử lý" bằng cách nào]
 - **Lần đầu thất bại:** [Lần sau xử lý lại từ đầu hay trả lại lỗi cũ]
 - **Không rõ lần đầu đã ghi chưa:** [Không khẳng định "chưa tạo"; người dùng xem kết quả thật bằng cách nào, kể cả sau khi tải lại trang hoặc đăng nhập lại]
-- **So với kiểm tra xung đột:** [Kiểm tra gửi lại trước; nếu xung đột với chính bản ghi của người gửi thì vẫn là gửi lại. Kiểm tra xung đột và ghi dữ liệu là một thao tác không thể chen ngang]
+- **So với kiểm tra xung đột:** [Kiểm tra gửi lại trước; nếu xung đột với chính bản ghi của người gửi thì vẫn là gửi lại. Kiểm tra gửi lại, kiểm tra xung đột và ghi dữ liệu là một thao tác không thể chen ngang, để hai yêu cầu của cùng người từ hai tab cũng không tạo hai bản ghi]
 
 ## 3. Dữ liệu
 
 ### [Tên đối tượng]
 
-| Mã | Thuộc tính | Kiểu, đơn vị | Bắt buộc | Ràng buộc và ý nghĩa |
-| --- | --- | --- | --- | --- |
-| [DL-01] | [Tên] | [Kiểu logic] | [Có / Không] | [Miền giá trị, duy nhất, ý nghĩa khi trống] |
+[Một câu: gồm những thông tin gì; các trường hiển nhiên chỉ kể tên ở đây.]
 
+- **[Trường có quy tắc]:** [kiểu, miền giá trị, duy nhất, ý nghĩa khi trống]
 - **Trạng thái:** [A → B khi ...; mỗi trạng thái chờ có lối ra]
-- **Quyền xem và thời gian lưu giữ:** [Theo nguồn]
+- **Quyền xem và lưu giữ:** [Theo nguồn]
 
 ## 4. Yêu cầu phi chức năng và ràng buộc
 
@@ -73,32 +77,35 @@ Quy tắc dùng cho nhiều yêu cầu, nếu có:
 | [NFR-01] | [Hiệu suất / bảo mật / khả dụng: ngưỡng, điều kiện tải] | [Cách đo] | [Nguồn hoặc CH-xx] |
 | [RB-01] | [Ràng buộc công nghệ, chuẩn, pháp lý đã xác nhận] | [...] | [...] |
 
-## 5. Giao diện
+## 5. Giao diện với hệ thống khác
+
+Chỉ gồm giao tiếp với hệ thống hoặc đội khác, hoặc API mà người dùng yêu cầu đặc tả. Màn hình gọi vào chính hệ thống này đã nằm ở mục 2.
 
 ### GD-01: [Tên thao tác / sự kiện]
 
-[Một câu: bên gửi, bên nhận, mục đích.]
+[Một câu: bên gửi, bên nhận, phục vụ SRS nào.]
 
-- **Định danh:** [HTTP method + path / tên message / định dạng file / tín hiệu; chỉ loại thực tế]
-- **Quyền:** [Điều kiện được gọi]
-- **Thành công:** [Kết quả trả về]
-- **Lỗi:** [Dẫn mã lỗi ở "Thứ tự kiểm tra" của SRS-xx; chỉ thêm lỗi riêng của giao diện]
+- **Định danh:** [HTTP method + path / tên message / định dạng file; chỉ loại thực tế]
+- **Vào:** [trường (kiểu, bắt buộc); ...]
+- **Ra khi thành công:** [...]
+- **Lỗi:** [Mã và cách hệ thống xử lý; dẫn dòng ở mục 2 nếu đã có]
 
-| Chiều | Trường | Kiểu, định dạng | Bắt buộc | Ràng buộc |
-| --- | --- | --- | --- | --- |
-| [Vào / Ra] | [Tên] | [...] | [Có / Không] | [Dẫn DL-xx nếu đã định nghĩa] |
+Từ 6 trường trở lên thì dùng bảng: Chiều, Trường, Kiểu, Bắt buộc, Ràng buộc.
 
 ## 6. Truy vết
 
-| Nguồn | Mã trong tài liệu này | Bao phủ | Còn thiếu |
-| --- | --- | --- | --- |
-| [FR / AC / UC, từng luồng] | [SRS-01, NFR-01] | [Đủ / Một phần / Chưa] | [CH-xx hoặc lý do] |
+- **Đã bao phủ đủ:** [FR-01, AC-01 đến AC-04, UC luồng chính]
+- **[Nguồn chưa đủ]:** [mã liên quan], còn thiếu [CH-xx hoặc lý do]
 
 ## 7. Câu hỏi mở
 
-Xếp câu ảnh hưởng lớn nhất trước.
+**Phải trả lời trước khi lập trình** (quan trọng nhất trước, mỗi câu một ý; gồm mọi câu làm đổi hành vi, dữ liệu lưu, tiền hoặc quyền):
 
 - **CH-01:** [Câu hỏi] | Ảnh hưởng: [mã bị chặn] | Người trả lời: [vai trò]
+
+**Trả lời sau được** (mỗi câu một dòng, kèm cách tạm dùng nếu có):
+
+- **CH-06:** [Câu hỏi]
 
 ## 8. Thay đổi (chỉ khi cập nhật bản cũ)
 

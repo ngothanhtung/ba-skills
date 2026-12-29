@@ -65,9 +65,9 @@ Thiếu nguồn để đối chiếu thì báo giới hạn kiểm tra. Khi hai 
 
 Đọc [biểu mẫu SRS](./references/srs-template.md) khi soạn/cập nhật. Với rà soát, dùng cấu trúc hiện có để kiểm tra độ bao phủ, không ép đổi định dạng.
 
-Giữ mã nguồn và mã SRS hiện có. Mã SRS mới dùng quy ước dự án; nếu chưa có, dùng mã trong biểu mẫu và ghi là mã đề xuất. Các yêu cầu chức năng, dữ liệu, giao diện, chất lượng và ràng buộc cần mã để truy vết; tham chiếu chéo thay vì chép lại cùng một yêu cầu ở nhiều phần.
+Giữ mã nguồn và mã SRS hiện có. Mã SRS mới dùng quy ước dự án; nếu chưa có, dùng mã trong biểu mẫu và ghi là mã đề xuất. Các yêu cầu chức năng, giao diện, chất lượng và ràng buộc cần mã để truy vết; dữ liệu dẫn bằng tên `Đối tượng.Trường`; tham chiếu chéo thay vì chép lại cùng một yêu cầu ở nhiều phần.
 
-Lập ma trận truy xuất (RTM): `Nguồn | Mã trong tài liệu | Bao phủ | Còn thiếu`. Kiểm tra hai chiều: mỗi nguồn trong phạm vi có đặc tả hoặc lý do chưa xử lý; mỗi yêu cầu SRS có nguồn hợp lệ. Cho phép nhiều nguồn cho một SRS và một nguồn cho nhiều SRS. Yêu cầu suy ra cần lý do, nguồn gốc và xác nhận, không tự coi là đã được duyệt.
+Lập ma trận truy xuất (RTM) để tự kiểm tra: `Nguồn | Mã trong tài liệu | Bao phủ | Còn thiếu`. Bản giao mặc định chỉ gộp nguồn đã đủ vào một dòng và nêu từng nguồn còn thiếu; đưa cả bảng khi người dùng cần hồ sơ hoặc bản chi tiết. Kiểm tra hai chiều: mỗi nguồn trong phạm vi có đặc tả hoặc lý do chưa xử lý; mỗi yêu cầu SRS có nguồn hợp lệ. Cho phép nhiều nguồn cho một SRS và một nguồn cho nhiều SRS. Yêu cầu suy ra cần lý do, nguồn gốc và xác nhận, không tự coi là đã được duyệt.
 
 Khi cập nhật, đối chiếu phiên bản cũ/mới; liệt kê SRS, contract, dữ liệu, NFR và tham chiếu kiểm thử chịu ảnh hưởng. Giữ lịch sử mã tách/gộp/ngừng dùng; phần ngoài phạm vi chỉ báo tác động.
 
@@ -78,9 +78,10 @@ Khi cập nhật, đối chiếu phiên bản cũ/mới; liệt kê SRS, contrac
 Dùng biểu mẫu làm nguồn cấu trúc; [checklist đầy đủ](./checklists/quality-checklist-srs.md) là nguồn duy nhất quy định chất lượng và trạng thái bàn giao.
 
 - Khi một yêu cầu có thể vi phạm nhiều điều kiện cùng lúc, nêu thứ tự kiểm tra và lỗi được trả; mỗi mã lỗi có ít nhất một kịch bản. Kịch bản không lặp lại điều bảng thứ tự kiểm tra đã nói rõ, chỉ dẫn số dòng.
-- Độ dài đi theo rủi ro: yêu cầu chỉ hiển thị dữ liệu có thể chỉ cần câu mô tả, nguồn và kết quả; dành chỗ cho phần tiền, đặt chỗ, phân quyền, tích hợp.
+- Độ dài đi theo rủi ro: yêu cầu chỉ hiển thị dữ liệu viết một dòng; dành chỗ cho phần tiền, đặt chỗ, phân quyền, tích hợp. Mốc tham khảo: SRS dài không quá khoảng 2 lần Use Case hoặc bộ US nguồn. Vượt mốc thường là do lặp, nên tìm và bỏ: cùng một hành vi viết ở cả chức năng lẫn giao diện, trường dữ liệu hiển nhiên, NFR nhắc lại quy tắc chức năng, dòng truy vết chỉ ghi "Đủ". Không cắt quy tắc, kết quả lỗi hay câu hỏi chặn để đạt mốc.
 - Với quy tắc phải đúng cả khi nhiều thao tác xảy ra cùng lúc, liệt kê mọi thao tác có thể phá quy tắc đó, kể cả của vai trò khác (nhân viên đóng khung giờ) và của cùng người dùng trên đối tượng khác (giới hạn số lịch, trùng giờ). Các kiểm tra này và bước ghi dữ liệu phải là một thao tác không thể chen ngang.
 - Trạng thái chờ hoặc đang xử lý phải có lối ra khi thành công, thất bại và khi hệ thống gián đoạn. Chưa rõ có tự gửi lại hay không thì là câu hỏi; không để chỗ này nói "không mất" mà chỗ khác nói "không gửi lại".
+- Khi rút gọn, vẫn giữ đủ hai liên kết: mọi thứ mà quy tắc phải nhớ (mã yêu cầu, trạng thái đang xử lý, kết quả lần đầu) có trong mục Dữ liệu; mọi điều kiện tiên quyết của nguồn có một dòng trong thứ tự kiểm tra hoặc một câu hỏi mở. Số tính ra được (như số chỗ còn lại) chỉ định nghĩa bằng công thức, không viết như bộ đếm.
 - Phần suy ra được ghi "Suy ra" ngay tại yêu cầu đó và có câu hỏi xác nhận riêng.
 - Với thao tác tạo hoặc đổi dữ liệu mà gửi lại có thể gây tác động hai lần, đặc tả theo phần "Yêu cầu gửi lại" của biểu mẫu. Use Case chỉ nêu kết quả người dùng thấy; SRS là nơi làm rõ phần này để lập trình viên không phải đoán.
 - Đặc tả hành vi trước, sau đó contract, dữ liệu và NFR liên quan. Giữ các luồng, quy tắc, quyền hạn và kết quả lỗi từ nguồn.

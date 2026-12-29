@@ -1,6 +1,6 @@
 # BA Skills cho Claude Code
 
-Bộ 7 skill tiếng Việt giúp BA, PM và PO đi từ ý tưởng đến tài liệu yêu cầu và test case ngay trong Claude Code.
+Bộ 8 skill tiếng Việt giúp BA, PM và PO đi từ ý tưởng đến tài liệu yêu cầu, test case và code ngay trong Claude Code.
 
 ## Cài đặt
 
@@ -22,6 +22,7 @@ Chạy trong Claude Code:
 | `ba-srs-writer`                            | Viết hoặc rà soát SRS                                                 |
 | `ba-test-case-writer`                      | Test case cho tester chạy tay và AI viết kịch bản tự động              |
 | `ba-rdbms-integrity-reviewer`              | Rà soát thiết kế CSDL quan hệ và tính toàn vẹn dữ liệu                |
+| `ba-feature-delivery`                      | Đưa tính năng từ tài liệu đến code, đối chiếu code với tài liệu         |
 
 ## Cách dùng
 
@@ -42,10 +43,17 @@ Tài liệu mặc định được viết gọn. Cần bản dài hơn thì ghi 
 Quy trình gợi ý:
 
 ```text
-Discovery → PRD → User Story + AC → Use Case / SRS → Test Case
+Discovery → PRD → User Story + AC → Use Case / SRS → Test Case → Code + đối chiếu
 ```
 
 Không bắt buộc đi đủ các bước. Bạn có thể bắt đầu từ tài liệu đang có.
+
+## Cập nhật
+
+```text
+/plugin marketplace update ngothanhtung
+/plugin update ba-skills@ngothanhtung
+```
 
 ## Giấy phép
 

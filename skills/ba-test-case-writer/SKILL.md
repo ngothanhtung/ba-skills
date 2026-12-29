@@ -1,7 +1,7 @@
 ---
 name: ba-test-case-writer
 description: |
-  Sinh bộ Test Case chức năng chuẩn cho QA / Tester từ PRD, User Story, Acceptance Criteria, Use Case hoặc SRS. Dùng skill này khi người dùng yêu cầu viết, tạo, review, tối ưu, bổ sung hoặc chuyển đổi yêu cầu thành test cases, test scenarios, regression suite, smoke test, UAT checklist, hoặc test coverage matrix.
+  Sinh bộ Test Case chức năng để tester chạy tay và để AI viết kịch bản kiểm thử tự động, từ PRD, User Story, Acceptance Criteria, Use Case hoặc SRS. Dùng skill này khi người dùng yêu cầu viết, tạo, review, tối ưu, bổ sung hoặc chuyển đổi yêu cầu thành test cases, test scenarios, regression suite, smoke test, UAT checklist, hoặc test coverage matrix.
   KÍCH HOẠT khi: người dùng yêu cầu "viết test case", "tạo test cases", "test scenario", "UAT", "regression test", "smoke test", "kiểm thử chức năng", "coverage theo AC/FR/Use Case", hoặc dán User Story / Acceptance Criteria / Use Case / PRD / SRS để yêu cầu sinh test cases.
   KHÔNG DÙNG ĐỂ: viết User Story hoặc Acceptance Criteria (dùng ba-user-story-acceptance-criteria-writer), viết Use Case (dùng ba-use-case-writer), viết PRD (dùng ba-prd-writer), viết SRS (dùng ba-srs-writer), hoặc viết unit test / automation code kỹ thuật chi tiết.
 ---
@@ -12,7 +12,7 @@ description: |
 
 Hỗ trợ QA / Tester / BA / PO chuyển yêu cầu nguồn thành bộ test case có thể thực thi, có traceability về FR / User Story / Acceptance Criteria / Use Case / SRS, và đủ bao phủ happy path, edge case, business rule validation, error path, permission, data, integration và regression.
 
-Test Case tập trung vào **kiểm chứng hành vi và kết quả mong đợi**. Không viết code automation, không chọn test framework, không tự mở rộng scope ngoài yêu cầu nguồn.
+Một bộ test case phục vụ hai người dùng: **tester chạy tay** theo từng bước, và **AI viết kịch bản tự động** chỉ từ tài liệu này. Nội dung tập trung vào kiểm chứng hành vi và kết quả mong đợi. Không viết code automation, không chọn test framework, không tự mở rộng scope ngoài yêu cầu nguồn.
 
 ## Phân biệt Test Case và tài liệu liên quan
 
@@ -31,7 +31,7 @@ Tài liệu được người đọc lướt để ra quyết định, rồi đ�
 
 - **Ngắn:** mỗi ý một câu, mỗi thông tin một nơi, chỗ khác dẫn mã. Bỏ câu dẫn, phần trống và nội dung chép lại. Chỉ viết dài khi người dùng yêu cầu "bản chi tiết".
 - **Rõ:** nêu đủ ai, điều kiện, hành động, kết quả. Thay "phù hợp", "nhanh", "hợp lệ" bằng điều kiện kiểm tra được. Với giới hạn, nói rõ đúng mốc thì sao và kiểm tra tại thời điểm nào.
-- **Dễ đọc trên Markdown:** ý chính lên trước. Bảng chỉ để so sánh các mục cùng loại, tối đa 6 cột, mỗi ô một ý ngắn; câu dài hoặc nhiều bước thì viết danh sách. Không dùng `<br>`, đường kẻ ngang trong thân bài, bảng một cột giá trị, hay hai dòng in đậm liền nhau (sẽ bị dồn thành một dòng). Không giữ lời hướng dẫn của biểu mẫu.
+- **Dễ đọc trên Markdown:** ý chính lên trước; viết bằng tiêu đề và danh sách, **không dùng bảng**, kể cả cho dữ liệu test và độ bao phủ. Không dùng `<br>`, đường kẻ ngang trong thân bài, hay hai dòng in đậm liền nhau (sẽ bị dồn thành một dòng). Không giữ lời hướng dẫn của biểu mẫu.
 - **Nhất quán:** một tên cho mỗi vai trò, đối tượng, trạng thái; mã ổn định để tài liệu sau dẫn lại.
 - **Tách điều đã chốt và chưa chốt:** thông tin chưa có nguồn được đánh dấu tại chỗ, không viết như sự thật. Điều còn là câu hỏi mở thì mọi chỗ phụ thuộc vào nó đều dẫn mã câu hỏi; không để phần này hỏi mà phần khác đã chốt. Chỉ hỏi điều làm thay đổi hành vi hoặc phạm vi, câu quan trọng nhất đứng trước.
 - **Soát như người chưa biết gì:** trước khi giao, đọc lại toàn bộ như một AI chỉ có tài liệu này. Sửa chỗ hai phần nói khác nhau, tình huống không thể xảy ra theo luồng đã viết, và chỗ phải đoán.
@@ -44,7 +44,7 @@ Tài liệu được người đọc lướt để ra quyết định, rồi đ�
 - **Chế độ A (Viết mới):** Từ PRD / User Story / AC / Use Case / SRS → sinh bộ test case đầy đủ.
 - **Chế độ B (Refine):** Đã có test case → review, tìm thiếu coverage, chuẩn hóa format.
 - **Chế độ C (Augment):** Đã có một phần test case → bổ sung missing paths, test data, permission, negative case, regression.
-- **Chế độ D (Coverage Matrix):** Người dùng chỉ cần ma trận traceability giữa FR / US / AC / UC / SRS và test cases.
+- **Chế độ D (Độ bao phủ):** Người dùng chỉ cần danh sách truy vết giữa FR / US / AC / UC / SRS và test cases.
 
 ### Bước 2: Thu thập thông tin đầu vào
 
@@ -72,7 +72,7 @@ Tài liệu được người đọc lướt để ra quyết định, rồi đ�
    - Error Path
    - Permission / Role-based behavior nếu có role
    - Data Validation nếu có input
-   - Gửi lại nếu thao tác tạo hoặc đổi dữ liệu: bấm hai lần liên tiếp và gửi lại sau khi mất kết nối. Đếm số bản ghi và số thông báo; nguồn chưa nêu kết quả thì ghi vào Risk & Gap
+   - Gửi lại nếu thao tác tạo hoặc đổi dữ liệu: bấm hai lần liên tiếp và gửi lại sau khi mất kết nối. Đếm số bản ghi và số thông báo; nguồn chưa nêu kết quả thì ghi vào Câu hỏi và khoảng trống
    - Integration / State Transition nếu có hệ thống phụ thuộc
    - Regression impact nếu thay đổi ảnh hưởng luồng cũ
 3. Gán priority:
@@ -85,8 +85,17 @@ Tài liệu được người đọc lướt để ra quyết định, rồi đ�
 
 Dùng [test-case-template.md](./templates/test-case-template.md) làm cấu trúc.
 
-- **Mặc định:** mỗi test case là một khối ngắn (chuẩn bị, bước, kết quả mong đợi), dễ đọc và không bị vỡ bảng.
-- **Dạng bảng:** chỉ khi người dùng muốn nhập vào Excel hoặc công cụ quản lý test; mỗi test case một hàng, cùng các thông tin trên.
+Mỗi test case là một khối ngắn, viết để cả tester và AI làm theo được mà không phải đoán:
+
+- **Chạy độc lập:** tự tạo dữ liệu của mình, không cần chạy test case khác trước. Kịch bản tự động có thể chạy song song hoặc chạy lại riêng lẻ.
+- **Bước không rẽ nhánh:** mỗi bước một hành động, nêu ai, thao tác gì, trên nút hoặc ô nào, với giá trị nào. Không viết "nếu có"; điều chưa biết thì dẫn câu hỏi.
+- **Dữ liệu không đụng nhau:** mỗi test case tạo riêng cả bản ghi gốc (tài khoản, bác sĩ, sách), đặt tên theo mã test case. Tách bằng bản ghi gốc chắc hơn tách bằng giờ: hai test dùng chung một bác sĩ rồi chọn giờ lệch nhau vẫn có thể trùng khung. Không lấy "cái trống đầu tiên". Dữ liệu phải tự khớp (đã gia hạn 1 lần thì hạn trả đã dịch theo). Dọn hết những gì đã tạo; test phải chỉnh giờ hệ thống thì chạy riêng và khôi phục giờ.
+- **Không đạt giả:** test bị từ chối phải thực hiện tới bước gửi yêu cầu, và có bằng chứng yêu cầu đã tới hệ thống. Khi kết quả là "không thấy", kiểm tra trước rằng màn hình đó vẫn hiện được thứ cần thấy.
+- **Quy tắc chặn quan trọng** (tiền, thời hạn, quyền): thêm một test gửi thẳng tới máy chủ, vì nút bị ẩn chưa chứng minh máy chủ có chặn. Chưa biết API thì ghi vào "Để tự động hóa còn cần".
+- **Kết quả so sánh được:** gắn với số bước, nêu đối tượng, giá trị mong đợi và nơi quan sát. Viết đủ tại chỗ, không ghi "giống TC-001".
+- **Thời gian là công thức**, ví dụ `bây giờ + 48 giờ`, để hôm nào chạy cũng đúng. Kiểm tra đúng mốc thì cần giữ cố định được giờ hệ thống, vì đồng hồ vẫn chạy trong lúc thao tác; không giữ được thì ghi là điều còn thiếu và test sát hai bên mốc.
+- **Nhãn cách chạy:** `Tự động + Thủ công` là mặc định; `Thủ công` kèm lý do khi cần con người đánh giá (bố cục, cảm nhận); `Tự động` khi tay người không làm được (hai yêu cầu cùng lúc).
+- **Không bịa chi tiết kỹ thuật:** địa chỉ, API, mã định danh phần tử chưa có trong nguồn thì ghi vào "Để tự động hóa còn cần". Tên nút lấy từ nguồn; tên tạm thì đánh dấu. Không ghi mật khẩu.
 
 Dữ liệu dùng từ hai test case trở lên đặt ở mục Test Data và dẫn mã `TD-xx`; dữ liệu dùng một lần ghi ngay trong test case. Mỗi kết quả mong đợi nêu cả điều phải đổi và điều phải giữ nguyên khi hệ thống từ chối. Mỗi điều nêu trong kết quả mong đợi phải có bước để quan sát nó.
 
@@ -96,7 +105,16 @@ Chỉ viết test case khác nhau về hành vi được kiểm chứng; các gi
 
 ### Bước 5: Tự đánh giá theo checklist
 
-Trước khi trình bày kết quả, tự kiểm tra theo [quality-checklist-test-case.md](./checklists/quality-checklist-test-case.md). Các mục critical bắt buộc đạt:
+Trước hết, đọc lại **từng test case** và sửa ngay nếu gặp:
+
+- Chữ "giống TC-", "như TC-", "nếu có" trong bước hoặc kết quả.
+- Hai test case dùng chung một bản ghi gốc mà cả hai đều làm thay đổi.
+- Test bị từ chối nhưng thiếu một trong ba: yêu cầu đã gửi đi, trạng thái giữ nguyên, tài nguyên liên quan giữ nguyên.
+- Test case ghi nguồn là một AC mà AC đó không nói tới; khi đó ghi nguồn là "Suy ra" hoặc dẫn câu hỏi.
+
+Test case chỉ được tính là **chạy được ngay** khi không còn chờ câu hỏi nào và không thiếu môi trường, tài khoản hay cách tạo dữ liệu. Thiếu môi trường thì chặn mọi test case, và phải ghi như vậy.
+
+Sau đó tự kiểm tra theo [quality-checklist-test-case.md](./checklists/quality-checklist-test-case.md). Các mục critical bắt buộc đạt:
 
 - [ ] Mỗi test case có traceability về FR / US / AC / UC / SRS nguồn.
 - [ ] Mỗi AC hoặc source scenario P0/P1 có ít nhất 1 test case.
@@ -108,9 +126,9 @@ Trước khi trình bày kết quả, tự kiểm tra theo [quality-checklist-te
 ### Bước 6: Trình bày kết quả
 
 1. **Test Case Suite** — theo cấu trúc ở Bước 4.
-2. **Coverage Matrix** — trace từ source requirement/scenario đến test cases.
-3. **Risk & Gap** — dữ liệu, môi trường, dependency hoặc requirement chưa rõ.
-4. **Tự kiểm tra** — một dòng: điểm tổng và các mục chưa đạt.
+2. **Độ bao phủ** — danh sách từ yêu cầu nguồn đến test case.
+3. **Câu hỏi và khoảng trống** — requirement chưa rõ, dữ liệu, môi trường và điều còn thiếu để tự động hóa.
+4. **Tự kiểm tra** — một dòng: số test case chạy được ngay, số đang chờ câu hỏi (dẫn mã), điểm tổng và các mục chưa đạt. Yêu cầu còn test case đang chờ thì độ bao phủ ghi "Một phần", không ghi "Đủ".
 
 ## Anti-Patterns
 
@@ -121,7 +139,8 @@ Trước khi trình bày kết quả, tự kiểm tra theo [quality-checklist-te
 | Chỉ viết happy path                              | Bổ sung edge case, business validation, error path                    |
 | Gộp nhiều mục tiêu vào một test case             | Mỗi test case kiểm chứng một hành vi chính                            |
 | Tự tạo requirement mới khi nguồn thiếu           | Đánh dấu `[CHƯA XÁC ĐỊNH]` hoặc hỏi làm rõ                            |
-| Viết unit test / automation code                 | Chỉ viết manual/functional test case; automation thuộc tài liệu riêng |
+| Viết unit test / automation code                 | Viết test case đủ rõ để AI chuyển thành kịch bản tự động; code nằm ở bước riêng |
+| Test case phụ thuộc nhau, kết quả "giống TC khác" | Mỗi test case tự chuẩn bị dữ liệu và nêu đủ kết quả |
 
 ## Tài liệu tham khảo
 

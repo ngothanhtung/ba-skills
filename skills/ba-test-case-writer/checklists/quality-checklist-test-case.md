@@ -27,9 +27,9 @@ Dùng checklist này trước khi bàn giao test case suite. Bộ test đạt kh
 
 - [ ] **3.1 [CRITICAL]** Mỗi test case có Preconditions rõ ràng.
 - [ ] **3.2 [CRITICAL]** Mỗi test case có Test Data cụ thể hoặc tham chiếu Data ID.
-- [ ] **3.3 [CRITICAL]** Steps rõ ràng, tuần tự, có thể execute.
-- [ ] **3.4 [CRITICAL]** Expected Results đo được, không dùng từ mơ hồ như "đúng", "hợp lý", "ổn".
-- [ ] **3.5** Mỗi test case chỉ kiểm chứng một hành vi chính.
+- [ ] **3.3 [CRITICAL]** Steps rõ ràng, tuần tự, không rẽ nhánh; tester làm tay được và AI chuyển thành kịch bản tự động được.
+- [ ] **3.4 [CRITICAL]** Expected Results gắn với bước, có giá trị so sánh và nơi quan sát, không dùng từ mơ hồ như "đúng", "hợp lý", "ổn".
+- [ ] **3.5** Mỗi test case chỉ kiểm chứng một hành vi chính và chạy độc lập với test case khác.
 
 ---
 
@@ -37,7 +37,7 @@ Dùng checklist này trước khi bàn giao test case suite. Bộ test đạt kh
 
 - [ ] **4.1** Mỗi test case có Priority (P0/P1/P2).
 - [ ] **4.2** Mỗi test case có Test Type (Functional / UAT / Smoke / Regression / Integration / Permission / Negative).
-- [ ] **4.3** Smoke / regression candidates được đánh dấu nếu phù hợp.
+- [ ] **4.3** Có nhãn cách chạy (Tự động / Thủ công / cả hai); smoke, regression được đánh dấu nếu phù hợp.
 
 ---
 
@@ -50,7 +50,7 @@ Dùng checklist này trước khi bàn giao test case suite. Bộ test đạt kh
 
 ## Phần 6: Giả định và gap (1 điểm)
 
-- [ ] **6.1 [CRITICAL]** Mọi thông tin thiếu hoặc chưa xác định được đánh dấu `[CHƯA XÁC ĐỊNH: ...]` và đưa vào Risk & Gap.
+- [ ] **6.1 [CRITICAL]** Mọi thông tin thiếu hoặc chưa xác định được đánh dấu `[CHƯA XÁC ĐỊNH: ...]` và đưa vào Câu hỏi và khoảng trống.
 
 ---
 

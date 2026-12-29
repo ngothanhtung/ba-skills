@@ -20,7 +20,7 @@ Chạy trong Claude Code:
 | `ba-user-story-acceptance-criteria-writer` | Viết, rà soát, chia nhỏ User Story và Acceptance Criteria             |
 | `ba-use-case-writer`                       | Viết đặc tả Use Case theo template 13 trường                           |
 | `ba-srs-writer`                            | Viết hoặc rà soát SRS                                                 |
-| `ba-test-case-writer`                      | Sinh test case chức năng và ma trận bao phủ                           |
+| `ba-test-case-writer`                      | Test case cho tester chạy tay và AI viết kịch bản tự động              |
 | `ba-rdbms-integrity-reviewer`              | Rà soát thiết kế CSDL quan hệ và tính toàn vẹn dữ liệu                |
 
 ## Cách dùng

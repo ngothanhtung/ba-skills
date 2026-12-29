@@ -1,47 +1,55 @@
 # Biểu mẫu Test Case
 
-> **Cách dùng:** chép phần dưới đường kẻ, thay `[...]`, bỏ mục không có nội dung và mọi lời hướng dẫn. Điều chưa biết ghi `[CHƯA XÁC ĐỊNH: ...]` tại chỗ và đưa vào Risk & Gap.
+> **Cách dùng:** chép phần dưới đường kẻ, thay `[...]`, bỏ mục không có nội dung và mọi lời hướng dẫn. Không dùng bảng. Mỗi test case phải đủ để tester làm tay và để AI viết kịch bản tự động mà không phải hỏi thêm. Điều chưa biết ghi `[CHƯA XÁC ĐỊNH: Q1]`.
 
 ---
 
 # Test Case: [Tên tính năng]
 
-- **Phiên bản:** [x.y], [ngày] | **Người viết:** [Tên]
+- **Phiên bản:** [x.y], [ngày]
 - **Nguồn:** [PRD / US / AC / UC / SRS, phiên bản]
 - **Trong phạm vi:** [...]
 - **Ngoài phạm vi:** [...]
-- **Vai trò:** [...] | **Môi trường:** [...] | **Phụ thuộc:** [...]
 
-## 1. Dữ liệu test
+## 1. Chuẩn bị chung
 
-Chỉ gồm dữ liệu dùng từ hai test case trở lên.
+- **Môi trường:** [UAT / Staging], [địa chỉ hoặc nơi lấy địa chỉ]
+- **Vai trò và tài khoản:** [A: bệnh nhân; B: bệnh nhân khác. Ghi nơi lấy mật khẩu, không ghi mật khẩu]
+- **Tạo dữ liệu:** [Qua giao diện / API / nạp thẳng]
+- **Thời gian:** [Giờ dùng để tính, múi giờ; có chỉnh được giờ hệ thống không]
+- **Phụ thuộc:** [SMS, thanh toán: dùng thật hay giả lập; xem kết quả ở đâu]
 
-| Mã | Dữ liệu | Cách chuẩn bị |
-| --- | --- | --- |
-| TD-01 | [Giá trị cụ thể] | [Qua giao diện / nạp thẳng] |
+**Dữ liệu dùng chung:**
+
+- **TD-01:** [Giá trị cụ thể; thời gian viết theo công thức, ví dụ `bây giờ + 48 giờ`]
 
 ## 2. Test case
 
-Nhóm theo luồng hoặc User Story, mức P0 trước.
-
 ### TC-001: [Một hành vi được kiểm chứng]
 
-`[AC-01]` · `[P0]` · `[Functional]`
+`AC-01` · `P0` · `Functional` · `Tự động + Thủ công`
 
-- **Chuẩn bị:** [Trạng thái ban đầu, dữ liệu, TD-01]
-- **Bước:**
-  1. [Hành động]
-  2. [Hành động] → [kết quả riêng của bước, nếu có]
-- **Kết quả mong đợi:**
-  - [Điều phải thay đổi, quan sát ở đâu]
-  - [Điều phải giữ nguyên]
+**Chuẩn bị:**
+
+- [Trạng thái ban đầu và dữ liệu riêng của test case này, TD-01]
+
+**Bước:**
+
+1. [Ai] [hành động] "[tên nút, ô hoặc thao tác]" [với giá trị cụ thể]
+2. [...]
+
+**Kết quả mong đợi:**
+
+- **Sau bước 1:** [Đối tượng] = "[giá trị]", xem ở [màn hình / phản hồi API / dữ liệu]
+- **Sau bước 2:** [Điều phải giữ nguyên] vẫn = "[giá trị]"
+
+**Dọn dẹp:** [Dữ liệu cần xóa hoặc trả lại; bỏ nếu không cần]
 
 ## 3. Độ bao phủ
 
-| Nguồn | Kịch bản | Test case | Tình trạng |
-| --- | --- | --- | --- |
-| AC-01 | [Mô tả ngắn] | TC-001 | [Đủ / Một phần / Chưa] |
+- **AC-01** ([kịch bản]): TC-001, TC-002. [Đủ / Một phần, chờ Q1 / Chưa có, vì ...]
 
-## 4. Risk & Gap
+## 4. Câu hỏi và khoảng trống
 
-- **[Điều còn thiếu]:** ảnh hưởng [TC nào]; cần [ai] xác nhận [điều gì]
+- **Q1:** [Câu hỏi] | Chặn: [TC nào] | Người trả lời: [vai trò]
+- **Để tự động hóa còn cần:** [Điều chưa có: địa chỉ, cách tạo dữ liệu, cách đọc SMS, mã định danh phần tử]

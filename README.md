@@ -40,28 +40,106 @@ Hoặc gọi trực tiếp:
 
 Tài liệu mặc định được viết gọn. Cần bản dài hơn thì ghi rõ "bản chi tiết" trong yêu cầu.
 
-Quy trình gợi ý:
+## Trình tự: tài liệu → code → test
 
 ```text
-Discovery → PRD → User Story + AC → Use Case / SRS → Test Case → Code + đối chiếu
+Ý tưởng → PRD → User Story + AC → Use Case / SRS → Test Case → Code + test tự động → Đối chiếu → Test tay
 ```
 
-Không bắt buộc đi đủ các bước. Bạn có thể bắt đầu từ tài liệu đang có.
+Ví dụ dưới đây làm tính năng huỷ lịch khám, mọi tài liệu nằm trong `docs/features/huy-lich/`. Ghi rõ nơi lưu trong yêu cầu để bước sau đọc được kết quả của bước trước.
+
+### Chọn các bước cần làm
+
+Không cần đi đủ các bước. Bắt đầu từ tài liệu đang có và chọn theo loại tính năng:
+
+- **Đơn giản** (hiển thị, sửa nội dung, form nhỏ): bước 3 → 7 → 8.
+- **Nhiều nhánh hoặc nhiều vai trò:** thêm bước 4 và 6.
+- **Có tiền, đặt chỗ, tồn kho, phân quyền, dữ liệu cá nhân hoặc tích hợp:** thêm bước 5 và 6.
+- **Sản phẩm hoặc tính năng lớn, còn mới:** bắt đầu từ bước 1.
+
+### Giai đoạn 1: Làm tài liệu
+
+**Bước 1. Làm rõ ý tưởng**, khi chưa chắc có nên làm:
+
+```text
+/ba-skills:ba-pd-writer ý tưởng cho bệnh nhân tự huỷ lịch khám, lưu vào docs/features/huy-lich/discovery.md
+```
+
+**Bước 2. Viết PRD**, chốt mục tiêu và phạm vi:
+
+```text
+/ba-skills:ba-prd-writer viết PRD từ docs/features/huy-lich/discovery.md, lưu vào prd.md cùng thư mục
+```
+
+**Bước 3. Viết User Story và AC**, chốt thế nào là làm đúng:
+
+```text
+/ba-skills:ba-user-story-acceptance-criteria-writer viết từ docs/features/huy-lich/prd.md, lưu vào user-story.md cùng thư mục
+```
+
+**Bước 4. Viết Use Case**, khi có nhiều nhánh hoặc nhiều vai trò:
+
+```text
+/ba-skills:ba-use-case-writer viết Use Case huỷ lịch từ tài liệu trong docs/features/huy-lich, lưu vào use-case.md
+```
+
+**Bước 5. Viết SRS**, khi cần quy tắc chính xác cho lập trình:
+
+```text
+/ba-skills:ba-srs-writer viết SRS từ tài liệu trong docs/features/huy-lich, lưu vào srs.md
+```
+
+Nếu có thêm hoặc đổi bảng dữ liệu, rà soát thiết kế trước khi code (thay đường dẫn bằng tệp schema của bạn):
+
+```text
+/ba-skills:ba-rdbms-integrity-reviewer rà soát prisma/schema.prisma theo docs/features/huy-lich/srs.md
+```
+
+**Bước 6. Viết Test Case trước khi code**, để cả AI và tester dùng chung một thước đo:
+
+```text
+/ba-skills:ba-test-case-writer viết từ tài liệu trong docs/features/huy-lich, lưu vào test-cases.md
+```
+
+> **Trước khi code:** đọc lại tài liệu và trả lời các câu hỏi còn mở, nhất là câu về tiền, quyền và dữ liệu lưu. Ghi câu trả lời vào tài liệu, không chỉ trả lời trong chat.
+
+### Giai đoạn 2: Code và test tự động
+
+**Bước 7. Làm tính năng:**
+
+```text
+/ba-skills:ba-feature-delivery làm tính năng trong docs/features/huy-lich
+```
+
+Skill chia tính năng thành từng phần nhỏ, viết test trước rồi mới code. Phần nào còn câu hỏi quan trọng chưa chốt thì skill hỏi lại, không tự đoán.
+
+Nên gọi thẳng tên skill này. Với yêu cầu ngắn, Claude có thể tự code mà không mở skill.
+
+### Giai đoạn 3: Kiểm tra
+
+**Bước 8. Đối chiếu code với tài liệu**, nên chạy trong phiên làm việc mới để có góc nhìn độc lập:
+
+```text
+/ba-skills:ba-feature-delivery đối chiếu code với docs/features/huy-lich
+```
+
+Mỗi yêu cầu nhận một kết quả: Đạt, Lệch, Chưa làm hoặc Chưa kiểm chứng. Bước này chỉ báo cáo, không sửa code.
+
+**Bước 9. Test tay:** tester chạy `test-cases.md` trên bản chạy thử. Lỗi do code thì sửa code; lỗi do tài liệu thiếu hoặc sai thì sửa tài liệu trước.
+
+### Khi yêu cầu thay đổi
+
+Sửa theo thứ tự tài liệu → test → code:
+
+```text
+/ba-skills:ba-feature-delivery yêu cầu đổi: được huỷ trước 12 giờ thay vì 24 giờ, cập nhật docs/features/huy-lich, test và code
+```
 
 ## Cập nhật
 
 ```text
 /plugin marketplace update ngothanhtung
 /plugin update ba-skills@ngothanhtung
-```
-
-## Từ tài liệu đến code
-
-Gọi thẳng tên skill để chắc chắn quy trình được dùng, vì với yêu cầu nhỏ Claude có thể tự làm mà không mở skill:
-
-```text
-/ba-skills:ba-feature-delivery làm tính năng trong docs/features/huy-lich
-/ba-skills:ba-feature-delivery đối chiếu code với docs/features/huy-lich
 ```
 
 ## Giấy phép

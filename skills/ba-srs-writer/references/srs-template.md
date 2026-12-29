@@ -53,10 +53,10 @@ Chỉ hiển thị hoặc lấy dữ liệu, không có quy tắc riêng: mỗi 
 
 **Yêu cầu gửi lại** (chỉ khi thao tác tạo hoặc đổi dữ liệu; cùng một người bấm hai lần, mất kết nối, tải lại trang):
 
-- **Cùng một yêu cầu là:** [Dấu hiệu nhận biết; khi nào tính là yêu cầu mới; còn nhận ra trong bao lâu; cùng dấu hiệu nhưng khác nội dung thì sao]
+- **Cùng một yêu cầu là:** [Dấu hiệu nhận biết; khi nào tính là yêu cầu mới; còn nhận ra trong bao lâu; cùng dấu hiệu nhưng khác người gửi hoặc khác nội dung thì từ chối, kiểm tra điều này trước khi trả lại kết quả cũ]
 - **Lần đầu đã thành công:** [Trả lại kết quả lần đầu; không tạo thêm bản ghi, không lặp thông báo hay thu tiền]
 - **Lần đầu đang xử lý:** [Hai yêu cầu đến đúng cùng lúc thì chỉ một được xử lý; kết quả của lần kia khi lần đầu thành công, bị từ chối, gặp lỗi kỹ thuật; hệ thống sập giữa chừng thì thoát khỏi "đang xử lý" bằng cách nào]
-- **Lần đầu thất bại:** [Lần sau xử lý lại từ đầu hay trả lại lỗi cũ]
+- **Lần đầu thất bại:** [Với mọi dòng lỗi trong bảng kiểm tra và lỗi kỹ thuật: lần sau xử lý lại từ đầu hay trả lại lỗi cũ]
 - **Không rõ lần đầu đã ghi chưa:** [Không khẳng định "chưa tạo"; người dùng xem kết quả thật bằng cách nào, kể cả sau khi tải lại trang hoặc đăng nhập lại]
 - **So với kiểm tra xung đột:** [Kiểm tra gửi lại trước; nếu xung đột với chính bản ghi của người gửi thì vẫn là gửi lại. Kiểm tra gửi lại, kiểm tra xung đột và ghi dữ liệu là một thao tác không thể chen ngang, để hai yêu cầu của cùng người từ hai tab cũng không tạo hai bản ghi]
 

@@ -55,6 +55,15 @@ Không bắt buộc đi đủ các bước. Bạn có thể bắt đầu từ t�
 /plugin update ba-skills@ngothanhtung
 ```
 
+## Từ tài liệu đến code
+
+Gọi thẳng tên skill để chắc chắn quy trình được dùng, vì với yêu cầu nhỏ Claude có thể tự làm mà không mở skill:
+
+```text
+/ba-skills:ba-feature-delivery làm tính năng trong docs/features/huy-lich
+/ba-skills:ba-feature-delivery đối chiếu code với docs/features/huy-lich
+```
+
 ## Giấy phép
 
 [MIT](LICENSE).

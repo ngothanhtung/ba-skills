@@ -51,7 +51,7 @@ Tài liệu còn thiếu thì dùng skill tương ứng: `ba-prd-writer`, `ba-us
 - **Chặn:** câu trả lời làm đổi hành vi, dữ liệu lưu, tiền, quyền, hoặc khó sửa sau khi đã có dữ liệu thật. Hỏi người dùng, tối đa 4 câu mỗi lượt, kèm phương án đề xuất. Không code phần phụ thuộc vào câu này.
 - **Không chặn:** dễ đổi về sau, như câu chữ thông báo hay giá trị cấu hình. Chọn giá trị tạm, đặt ở một chỗ dễ sửa và ghi vào nhật ký.
 
-Câu hỏi chỉ chặn một phần thì vẫn làm phần còn lại. Không hạ một câu hỏi xuống "không chặn" để được đi tiếp.
+Câu hỏi chỉ chặn một phần thì vẫn làm phần còn lại, nhưng không để người dùng đi vào trường hợp đang chờ với kết quả dở dang. Ví dụ chưa chốt cách hoàn tiền thì tạm từ chối huỷ lịch đã thanh toán, có thông báo rõ và test, thay vì cho huỷ mà không hoàn tiền; nêu việc tạm chặn này trong báo cáo. Không hạ một câu hỏi xuống "không chặn" để được đi tiếp.
 
 **Xong khi:** mỗi yêu cầu trong lát sắp làm không còn câu hỏi chặn, hoặc đã được đưa ra khỏi lát.
 

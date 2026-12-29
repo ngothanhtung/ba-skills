@@ -1,0 +1,8 @@
+{
+  "default": true,
+  "MD013": false,
+  "MD024": false,
+  "MD060": false,
+  "style/no-trailing-spaces": false,
+  "style/first-heading-h1": false
+}

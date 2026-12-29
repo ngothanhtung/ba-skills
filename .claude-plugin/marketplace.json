@@ -6,7 +6,7 @@
     {
       "name": "ba-skills",
       "source": "./",
-      "description": "Bộ skill tiếng Việt cho BA/PM/PO: Discovery, PRD, User Story, Use Case, SRS, Test Case, landing page và rà soát CSDL"
+      "description": "Bộ skill tiếng Việt cho BA/PM/PO: Discovery, PRD, User Story, Use Case, SRS, Test Case và rà soát CSDL"
     }
   ]
 }

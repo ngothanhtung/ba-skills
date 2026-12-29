@@ -1,6 +1,6 @@
 # BA Skills cho Claude Code
 
-Bộ 8 skill tiếng Việt giúp BA, PM và PO đi từ ý tưởng đến tài liệu yêu cầu và test case ngay trong Claude Code.
+Bộ 7 skill tiếng Việt giúp BA, PM và PO đi từ ý tưởng đến tài liệu yêu cầu và test case ngay trong Claude Code.
 
 ## Cài đặt
 
@@ -13,16 +13,15 @@ Chạy trong Claude Code:
 
 ## Các skill
 
-| Skill | Dùng để |
-| --- | --- |
-| `cc-pd-writer` | Khám phá và đánh giá ý tưởng, chuẩn bị 6 đầu vào cho PRD |
-| `cc-prd-writer` | Viết hoặc bổ sung PRD |
-| `cc-user-story-acceptance-criteria-writer` | Viết, rà soát, chia nhỏ User Story và Acceptance Criteria |
-| `cc-use-case-writer` | Viết đặc tả Use Case theo template 13 trường (kết quả bằng tiếng Anh) |
-| `cc-srs-writer` | Viết hoặc rà soát SRS |
-| `cc-test-case-writer` | Sinh test case chức năng và ma trận bao phủ |
-| `cc-landing-page-generator` | Tạo landing page từ mô tả sản phẩm |
-| `rdbms-integrity-reviewer` | Rà soát thiết kế CSDL quan hệ và tính toàn vẹn dữ liệu |
+| Skill                                      | Dùng để                                                               |
+| ------------------------------------------ | --------------------------------------------------------------------- |
+| `ba-pd-writer`                             | Khám phá và đánh giá ý tưởng, chuẩn bị 6 đầu vào cho PRD              |
+| `ba-prd-writer`                            | Viết hoặc bổ sung PRD                                                 |
+| `ba-user-story-acceptance-criteria-writer` | Viết, rà soát, chia nhỏ User Story và Acceptance Criteria             |
+| `ba-use-case-writer`                       | Viết đặc tả Use Case theo template 13 trường (kết quả bằng tiếng Anh) |
+| `ba-srs-writer`                            | Viết hoặc rà soát SRS                                                 |
+| `ba-test-case-writer`                      | Sinh test case chức năng và ma trận bao phủ                           |
+| `ba-rdbms-integrity-reviewer`              | Rà soát thiết kế CSDL quan hệ và tính toàn vẹn dữ liệu                |
 
 ## Cách dùng
 
@@ -35,7 +34,7 @@ Viết PRD cho tính năng đặt lịch khám online
 Hoặc gọi trực tiếp:
 
 ```text
-/ba-skills:cc-prd-writer tính năng đặt lịch khám online
+/ba-skills:ba-prd-writer tính năng đặt lịch khám online
 ```
 
 Quy trình gợi ý:
@@ -48,4 +47,4 @@ Không bắt buộc đi đủ các bước. Bạn có thể bắt đầu từ t�
 
 ## Giấy phép
 
-[MIT](LICENSE). Tài liệu của bên thứ ba: xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE).

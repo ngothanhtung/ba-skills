@@ -7,7 +7,7 @@ Dùng danh mục này trước khi bàn giao PRD cho đội ngũ phát triển. 
 ## Phần 1: Thông tin tổng quan (2 điểm)
 
 - [ ] **1.1** Tên sản phẩm / tính năng được đặt rõ ràng, không mơ hồ.
-- [ ] **1.2 [CRITICAL]** Có bảng In-scope / Out-of-scope đầy đủ. Out-of-scope không được trống.
+- [ ] **1.2 [CRITICAL]** Có danh sách In-scope / Out-of-scope đầy đủ. Out-of-scope không được trống. Chức năng nguồn không nêu nằm ở "Đề xuất bổ sung", không thành FR.
 
 ---
 
@@ -15,17 +15,17 @@ Dùng danh mục này trước khi bàn giao PRD cho đội ngũ phát triển. 
 
 - [ ] **2.1** Mỗi yêu cầu chức năng (FR) có mã duy nhất theo format `FR-[số]`.
 - [ ] **2.2 [CRITICAL]** Mỗi FR có mô tả nghiệp vụ rõ ràng — **không chứa thuật ngữ kỹ thuật** (API, database, protocol, framework).
-- [ ] **2.3** Mỗi FR có đủ 6 thành phần: Mô tả, Tác nhân, Trigger, Happy Path, Alternative Flow, Expected Outcome.
+- [ ] **2.3** Mỗi FR có đủ: Mô tả, Tác nhân, Trigger, Happy Path, Expected Outcome; Alternative Flow khi có đường khác vẫn thành công.
 - [ ] **2.4** Mỗi FR có **tối thiểu 1 quy tắc nghiệp vụ** (Business Rule) dạng mệnh đề.
 - [ ] **2.5** FR được nhóm theo module / nhóm chức năng logic.
-- [ ] **2.6** Không có FR quá lớn — mỗi FR có thể kiểm thử độc lập trong 1 Sprint.
+- [ ] **2.6** Luồng, quy tắc và AC không mâu thuẫn nhau; không có FR quá lớn — mỗi FR có thể kiểm thử độc lập trong 1 Sprint.
 
 ---
 
 ## Phần 3: Yêu cầu phi chức năng (2 điểm)
 
-- [ ] **3.1** Có phần NFR với ít nhất 3 tiêu chí: Hiệu suất, Bảo mật, Khả dụng.
-- [ ] **3.2** Mỗi NFR có ngưỡng cụ thể (số đo được), không dùng từ mơ hồ như "nhanh", "bảo mật cao".
+- [ ] **3.1** Có phần NFR xét đủ 3 nhóm: Hiệu suất, Bảo mật, Khả dụng.
+- [ ] **3.2** Mỗi NFR kiểm chứng được: có ngưỡng từ nguồn hoặc ghi "Cần xác nhận"; không tự đặt số, không dùng từ mơ hồ như "nhanh", "bảo mật cao".
 
 ---
 
@@ -46,7 +46,7 @@ Dùng danh mục này trước khi bàn giao PRD cho đội ngũ phát triển. 
 
 - [ ] **6.1 [CRITICAL]** Mỗi FR P0/P1 có User Story tương ứng trong ma trận truy xuất (RTM). FR P2 có thể để trống nếu ghi rõ lý do.
 - [ ] **6.2** Mỗi User Story đạt đủ 06 tiêu chí INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable).
-- [ ] **6.3 [CRITICAL]** Mỗi User Story có tối thiểu 3 tiêu chí nghiệm thu (Acceptance Criteria) dạng Given-When-Then: Happy Path, Edge Case / Business Rule Validation, Error Path.
+- [ ] **6.3 [CRITICAL]** Mỗi User Story của đợt phát hành đầu có tối thiểu 3 tiêu chí nghiệm thu (Acceptance Criteria) dạng Given-When-Then: Happy Path, Edge Case / Business Rule Validation, Error Path.
 - [ ] **6.4** Ma trận truy xuất có đủ cột: FR, Tên, Nguồn, Độ ưu tiên, User Story, Phase.
 
 ---
@@ -54,13 +54,13 @@ Dùng danh mục này trước khi bàn giao PRD cho đội ngũ phát triển. 
 ## Phần 7: Rủi ro và Giả định (2 điểm)
 
 - [ ] **7.1** Mỗi rủi ro có mức độ đánh giá (Cao / Trung bình / Thấp) và giải pháp dự phòng cụ thể.
-- [ ] **7.2** Mỗi giả định có ghi rõ hậu quả nếu sai.
+- [ ] **7.2** Mỗi giả định có mã GĐ, ghi một lần ở mục 7.2 kèm hậu quả nếu sai.
 
 ---
 
 ## Phần 8: Chất lượng tổng thể (1 điểm)
 
-- [ ] **8.1 [CRITICAL]** Không có giả định nào được tự suy diễn mà không được đánh dấu `[GIẢ ĐỊNH: ...]`.
+- [ ] **8.1 [CRITICAL]** Không có giả định nào được tự suy diễn mà không được đánh dấu `[GIẢ ĐỊNH: GĐ-xx]` tại chỗ dùng.
 
 ---
 

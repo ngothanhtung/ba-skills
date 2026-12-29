@@ -37,6 +37,8 @@ Hoặc gọi trực tiếp:
 /ba-skills:ba-prd-writer tính năng đặt lịch khám online
 ```
 
+Tài liệu mặc định được viết gọn. Cần bản dài hơn thì ghi rõ "bản chi tiết" trong yêu cầu.
+
 Quy trình gợi ý:
 
 ```text

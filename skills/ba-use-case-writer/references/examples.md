@@ -8,21 +8,25 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 
 ## UC-PROJ-01: Tạo dự án mới
 
-| Trường | Nội dung |
-| --- | :--- |
-| **Mã định danh Use Case** | UC-PROJ-01 |
-| **Tên Use Case** | Tạo dự án mới |
-| **Người tạo** | Project Manager - ProjectOS |
-| **Người cập nhật** | Project Manager - ProjectOS |
-| **Ngày tạo** | 2026-05-14 |
-| **Ngày cập nhật** | 2026-05-14 |
-| **Tác nhân chính** | Quản lý dự án (tài khoản ProjectOS đã đăng ký, vai trò Admin trong workspace) |
-| **Tác nhân phụ** | Notification Service, Authentication Service |
-| **Mô tả** | Khi một Quản lý dự án cần khởi tạo một sáng kiến mới, Quản lý dự án truy cập mục Dự án và tạo dự án mới bằng cách nhập thông tin chi tiết, thiết lập thời hạn và thêm thành viên nhóm. Use Case kết thúc khi dự án được tạo, tất cả thành viên được mời đều nhận được thông báo, và dự án xuất hiện trong danh sách dự án. |
-| **Điều kiện tiên quyết** | 1. Quản lý dự án đã đăng nhập ProjectOS với địa chỉ email đã được xác thực.<br>2. Workspace đang hoạt động và Quản lý dự án có quyền "Tạo dự án". |
-| **Điều kiện kết quả** | 1. Bản ghi dự án được tạo trong bảng Projects với trạng thái='Hoạt động', thời điểm tạo, và Quản lý dự án là chủ sở hữu.<br>2. Các thành viên nhóm được thêm vào bảng Project_Members với vai trò được gán tương ứng.<br>3. Thông báo tạo dự án được gửi đến từng thành viên được mời qua email và thông báo trong ứng dụng trong vòng 60 giây.<br>4. Dự án xuất hiện trong danh sách dự án của Quản lý dự án với trạng thái='Hoạt động'. |
-| **Mức ưu tiên** | Cao — tính năng cốt lõi; là điều kiện tiên quyết cho mọi hoạt động quản lý dự án phía sau (tạo công việc, báo cáo, phân bổ nguồn lực). |
-| **Tần suất sử dụng** | Ước tính ~50 dự án/ngày trên tất cả workspace; đỉnh điểm: ~15 dự án/giờ vào phiên lập kế hoạch đầu tuần (thứ Hai). |
+Khi một Quản lý dự án cần khởi tạo một sáng kiến mới, Quản lý dự án truy cập mục Dự án và tạo dự án mới bằng cách nhập thông tin chi tiết, thiết lập thời hạn và thêm thành viên nhóm. Use Case kết thúc khi dự án được tạo, tất cả thành viên được mời đều nhận được thông báo, và dự án xuất hiện trong danh sách dự án.
+
+- **Tác nhân chính:** Quản lý dự án (tài khoản ProjectOS đã đăng ký, vai trò Admin trong workspace)
+- **Tác nhân phụ:** Notification Service, Authentication Service
+- **Mức ưu tiên:** Cao — tính năng cốt lõi; là điều kiện tiên quyết cho mọi hoạt động quản lý dự án phía sau (tạo công việc, báo cáo, phân bổ nguồn lực).
+- **Tần suất sử dụng:** Ước tính ~50 dự án/ngày trên tất cả workspace; đỉnh điểm: ~15 dự án/giờ vào phiên lập kế hoạch đầu tuần (thứ Hai).
+- **Người tạo:** Project Manager - ProjectOS, 2026-05-14 | **Cập nhật:** Project Manager - ProjectOS, 2026-05-14
+
+### Điều kiện tiên quyết
+
+1. Quản lý dự án đã đăng nhập ProjectOS với địa chỉ email đã được xác thực.
+2. Workspace đang hoạt động và Quản lý dự án có quyền "Tạo dự án".
+
+### Điều kiện kết quả
+
+1. Bản ghi dự án được tạo trong bảng Projects với trạng thái='Hoạt động', thời điểm tạo, và Quản lý dự án là chủ sở hữu.
+2. Các thành viên nhóm được thêm vào bảng Project_Members với vai trò được gán tương ứng.
+3. Thông báo tạo dự án được gửi đến từng thành viên được mời qua email và thông báo trong ứng dụng trong vòng 60 giây.
+4. Dự án xuất hiện trong danh sách dự án của Quản lý dự án với trạng thái='Hoạt động'.
 
 ### Quy trình chính
 
@@ -38,7 +42,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 10. Hệ thống gọi UC-NOTI-01 để gửi thông báo tạo dự án đến tất cả thành viên được thêm.
 11. Hệ thống hiển thị trang **Chi tiết dự án** và hiển thị thông báo thành công: "Dự án được tạo thành công."
 
-### Các quy trình thay thế
+### Quy trình thay thế
 
 **UC-PROJ-01.TT.1:** Thêm thành viên nhóm từ danh bạ workspace
 
@@ -98,7 +102,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 2. Workspace không có giới hạn định sẵn về số lượng dự án — giới hạn có thể được bổ sung trong các gói giá sau.
 3. SLA của Authentication Service là ≥ 99,5% uptime trong giờ làm việc.
 
-### Ghi chú và vấn đề mở
+### Vấn đề mở
 
 - [CĐ-1] Quản lý dự án có thể tạo dự án con (hierarchy lồng nhau) trong phase 2 không? | Người phụ trách: Product Team | Hạn: 2026-06-01 | Giải pháp: TBD — deferred.
 - [CĐ-2] Số lượng thành viên nhóm tối đa cho phép mỗi dự án là bao nhiêu? | Người phụ trách: Project Manager - ProjectOS | Hạn: 2026-05-25 | Giải pháp: TBD.
@@ -108,21 +112,27 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 
 ## UC-TASK-01: Giao công việc cho thành viên nhóm
 
-| Trường | Nội dung |
-| --- | :--- |
-| **Mã định danh Use Case** | UC-TASK-01 |
-| **Tên Use Case** | Giao công việc cho thành viên nhóm |
-| **Người tạo** | Project Manager - ProjectOS |
-| **Người cập nhật** | Project Manager - ProjectOS |
-| **Ngày tạo** | 2026-05-14 |
-| **Ngày cập nhật** | 2026-05-14 |
-| **Tác nhân chính** | Quản lý dự án (dự án đang hoạt động với ít nhất một thành viên nhóm) |
-| **Tác nhân phụ** | Notification Service, Authentication Service |
-| **Mô tả** | Khi một Quản lý dự án xác định một hạng mục công việc cần được thực hiện bởi một thành viên nhóm cụ thể, Quản lý dự án tạo công việc trong dự án, giao cho thành viên phụ trách, đặt thời hạn và xác định mức ưu tiên. Use Case kết thúc khi công việc được tạo, được giao, và thành viên được giao nhận được thông báo về công việc mới. |
-| **Điều kiện tiên quyết** | 1. Quản lý dự án đã đăng nhập ProjectOS với một dự án đang hoạt động.<br>2. Dự án có trạng thái='Hoạt động' và không bị lưu trữ.<br>3. Có ít nhất một thành viên nhóm được phân công vào dự án với vai trò cho phép giao công việc (không phải 'Người quan sát').<br>4. Thành viên nhóm được giao có trạng thái tài khoản đang hoạt động. |
-| **Điều kiện kết quả** | 1. Bản ghi công việc được tạo trong bảng Tasks với trạng thái='Cần làm', thành viên được giao, thời hạn và mức ưu tiên.<br>2. Công việc xuất hiện trong danh sách công việc cá nhân của thành viên được giao (Công việc của tôi).<br>3. Thông báo giao công việc được gửi đến thành viên được giao qua email và thông báo trong ứng dụng trong vòng 60 giây.<br>4. Quản lý dự án nhìn thấy công việc trong bảng công việc của dự án. |
-| **Mức ưu tiên** | Cao — quy trình cốt lõi; là điều kiện tiên quyết cho theo dõi tiến độ và phối hợp nhóm. |
-| **Tần suất sử dụng** | Ước tính ~500 công việc/ngày toàn nền tảng; đỉnh điểm: ~80 công việc/giờ vào phiên lập kế hoạch sprint (thứ Hai và thứ Năm sáng). |
+Khi một Quản lý dự án xác định một hạng mục công việc cần được thực hiện bởi một thành viên nhóm cụ thể, Quản lý dự án tạo công việc trong dự án, giao cho thành viên phụ trách, đặt thời hạn và xác định mức ưu tiên. Use Case kết thúc khi công việc được tạo, được giao, và thành viên được giao nhận được thông báo về công việc mới.
+
+- **Tác nhân chính:** Quản lý dự án (dự án đang hoạt động với ít nhất một thành viên nhóm)
+- **Tác nhân phụ:** Notification Service, Authentication Service
+- **Mức ưu tiên:** Cao — quy trình cốt lõi; là điều kiện tiên quyết cho theo dõi tiến độ và phối hợp nhóm.
+- **Tần suất sử dụng:** Ước tính ~500 công việc/ngày toàn nền tảng; đỉnh điểm: ~80 công việc/giờ vào phiên lập kế hoạch sprint (thứ Hai và thứ Năm sáng).
+- **Người tạo:** Project Manager - ProjectOS, 2026-05-14 | **Cập nhật:** Project Manager - ProjectOS, 2026-05-14
+
+### Điều kiện tiên quyết
+
+1. Quản lý dự án đã đăng nhập ProjectOS với một dự án đang hoạt động.
+2. Dự án có trạng thái='Hoạt động' và không bị lưu trữ.
+3. Có ít nhất một thành viên nhóm được phân công vào dự án với vai trò cho phép giao công việc (không phải 'Người quan sát').
+4. Thành viên nhóm được giao có trạng thái tài khoản đang hoạt động.
+
+### Điều kiện kết quả
+
+1. Bản ghi công việc được tạo trong bảng Tasks với trạng thái='Cần làm', thành viên được giao, thời hạn và mức ưu tiên.
+2. Công việc xuất hiện trong danh sách công việc cá nhân của thành viên được giao (Công việc của tôi).
+3. Thông báo giao công việc được gửi đến thành viên được giao qua email và thông báo trong ứng dụng trong vòng 60 giây.
+4. Quản lý dự án nhìn thấy công việc trong bảng công việc của dự án.
 
 ### Quy trình chính
 
@@ -140,7 +150,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 12. Hệ thống gọi UC-NOTI-03 để gửi thông báo giao công việc đến thành viên được giao.
 13. Hệ thống cập nhật bảng công việc để hiển thị công việc mới trong cột 'Cần làm' và hiển thị thông báo thành công: "Công việc được tạo và giao."
 
-### Các quy trình thay thế
+### Quy trình thay thế
 
 **UC-TASK-01.TT.1:** Giao công việc cho nhiều thành viên
 
@@ -202,7 +212,7 @@ Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuy�
 2. Ngưỡng khối lượng công việc có thể cấu hình theo workspace (mặc định: 150%).
 3. Notification Service hỗ trợ cả kênh thông báo qua email và push notification trong ứng dụng.
 
-### Ghi chú và vấn đề mở
+### Vấn đề mở
 
 - [CĐ-1] Công việc có hỗ trợ giao việc định kỳ (ví dụ: "mỗi thứ Hai lúc 9h sáng") không? | Người phụ trách: Product Team | Hạn: 2026-06-15 | Giải pháp: TBD.
 - [CĐ-2] Số lượng công việc con tối đa cho phép mỗi công việc là bao nhiêu? | Người phụ trách: Project Manager - ProjectOS | Hạn: 2026-05-25 | Giải pháp: TBD — gợi ý 20 làm mặc định.

@@ -14,6 +14,18 @@ User Story (US) diễn đạt **ai cần làm gì và vì sao**. Acceptance Crit
 
 Skill này soạn hoặc đánh giá yêu cầu, không thực hiện tính năng hay chứng nhận sản phẩm đã được kiểm thử. Giữ quyết định về cách xây dựng bên ngoài US và AC.
 
+## Tiêu chuẩn tài liệu
+
+Tài liệu được người đọc lướt để ra quyết định, rồi được AI hoặc đội khác đọc từng chữ để làm bước tiếp theo. Dài thì người bỏ sót; mơ hồ thì AI phải đoán. Vì vậy:
+
+- **Ngắn:** mỗi ý một câu, mỗi thông tin một nơi, chỗ khác dẫn mã. Bỏ câu dẫn, phần trống và nội dung chép lại. Chỉ viết dài khi người dùng yêu cầu "bản chi tiết".
+- **Rõ:** nêu đủ ai, điều kiện, hành động, kết quả. Thay "phù hợp", "nhanh", "hợp lệ" bằng điều kiện kiểm tra được. Với giới hạn, nói rõ đúng mốc thì sao và kiểm tra tại thời điểm nào.
+- **Dễ đọc trên Markdown:** ý chính lên trước. Bảng chỉ để so sánh các mục cùng loại, tối đa 6 cột, mỗi ô một ý ngắn; câu dài hoặc nhiều bước thì viết danh sách. Không dùng `<br>`, đường kẻ ngang trong thân bài, bảng một cột giá trị, hay hai dòng in đậm liền nhau (sẽ bị dồn thành một dòng). Không giữ lời hướng dẫn của biểu mẫu.
+- **Nhất quán:** một tên cho mỗi vai trò, đối tượng, trạng thái; mã ổn định để tài liệu sau dẫn lại.
+- **Tách điều đã chốt và chưa chốt:** thông tin chưa có nguồn được đánh dấu tại chỗ, không viết như sự thật. Điều còn là câu hỏi mở thì mọi chỗ phụ thuộc vào nó đều dẫn mã câu hỏi; không để phần này hỏi mà phần khác đã chốt. Chỉ hỏi điều làm thay đổi hành vi hoặc phạm vi, câu quan trọng nhất đứng trước.
+- **Soát như người chưa biết gì:** trước khi giao, đọc lại toàn bộ như một AI chỉ có tài liệu này. Sửa chỗ hai phần nói khác nhau, tình huống không thể xảy ra theo luồng đã viết, và chỗ phải đoán.
+- **Kết quả tự kiểm tra gói trong một dòng** cùng các mục chưa đạt, gọi bằng tên thay vì số mục vì người đọc không có checklist; không in lại checklist.
+
 ## Quy trình thực hiện
 
 ### Bước 1: Chọn nhánh theo yêu cầu
@@ -64,6 +76,8 @@ Bản soạn dùng biểu mẫu ở Bước 3. Bản rà soát đối chiếu n�
 
 Khi cần học cách điền, đọc [ví dụ hoàn chỉnh](./templates/user-story-template-example.md). Khi cần tình huống nghiệp vụ khác, chọn mục phù hợp trong [bộ ví dụ](./references/examples.md); các ví dụ chỉ là dữ liệu minh họa.
 
+Given nêu đủ trạng thái ban đầu mà Then nói là "giữ nguyên". Khi story có nhiều điều kiện từ chối, nêu điều kiện nào được xét trước, hoặc hỏi nếu nguồn chưa rõ.
+
 Với nhánh bổ sung AC, đọc cả các AC cũ để tránh trùng hoặc mâu thuẫn; liệt kê phần cũ cần sửa riêng nếu ngoài phạm vi. Với thông tin chưa rõ, giữ dấu cần xác nhận thay vì viết một kịch bản có vẻ hoàn chỉnh nhưng không có căn cứ.
 
 **Hoàn tất khi:** mọi US được yêu cầu đã có nội dung hoặc phát hiện tương ứng; từng kịch bản đã được kiểm tra kết quả quan sát được, và mọi kết quả chưa rõ được ghi thành vấn đề/câu hỏi.
@@ -79,7 +93,7 @@ Trong nhánh cho phép chỉnh sửa, sửa lỗi có thể giải quyết từ 
 ### Bước 6: Bàn giao theo nhánh
 
 - **Chỉ rà soát:** kết luận ngắn, phát hiện theo mức ảnh hưởng, vị trí/US/AC liên quan, đề xuất và giới hạn kiểm tra.
-- **Viết mới/tinh chỉnh:** US + AC theo biểu mẫu, kết quả checklist và câu hỏi còn mở. Với bản chỉnh, thêm tóm tắt thay đổi và ánh xạ mã nếu phân rã.
+- **Viết mới/tinh chỉnh:** US + AC theo biểu mẫu, kết quả checklist và câu hỏi còn mở. Bản gọn mặc định: câu story, một dòng nguồn + trạng thái, các AC, một dòng INVEST chỉ nêu tiêu chí chưa đạt hoặc cần xác nhận, và câu hỏi mở. Bảng metadata và bảng INVEST đầy đủ chỉ dùng khi người dùng cần hồ sơ phê duyệt. Với bản chỉnh, thêm tóm tắt thay đổi và ánh xạ mã nếu phân rã.
 - **Bổ sung AC:** nêu mã US, AC mới, độ bao phủ sau bổ sung, kết quả kiểm tra, trạng thái đề xuất và câu hỏi; liệt kê mâu thuẫn của AC cũ nếu có.
 - Với yêu cầu từ PRD, kèm bảng truy vết ở Bước 3 để cập nhật lại tài liệu nguồn khi được yêu cầu.
 

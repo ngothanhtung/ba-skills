@@ -305,6 +305,7 @@ EX1: If an error occurs, system shows an error message.
 | Authentication/Authorization failure | ✅ if UC has auth |
 | Network/connectivity issue | ✅ for mobile flows |
 | Concurrency conflict (two PMs creating project with same name) | ✅ for project/task creation UCs |
+| Cùng một người gửi lại yêu cầu (bấm hai lần, mất kết nối), kể cả khi lần đầu còn đang xử lý; tách khỏi xung đột với người khác | ✅ với UC tạo hoặc đổi dữ liệu |
 | Resource overload (assignee workload exceeds threshold) | ✅ for task assignment UCs |
 
 **Tip**: If the UC has only 1-2 Exceptions → suspicious. Project and task creation UCs typically need 3-5.
@@ -341,7 +342,7 @@ EX1: If an error occurs, system shows an error message.
 
 ## Validation Report
 
-After checking all 20 items, output the report in this format:
+When the user asks for a full validation report, use the format below. Otherwise report one summary line plus the items that are not ✅.
 
 ```markdown
 ## Validation Result for UC-PROJ-01

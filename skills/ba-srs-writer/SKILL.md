@@ -16,6 +16,18 @@ SRS (Software Requirements Specification) xác định hành vi, dữ liệu, gi
 
 Biểu mẫu tham khảo cấu trúc IEEE 830 và cách tiếp cận yêu cầu của ISO/IEC/IEEE 29148; dùng biểu mẫu không đồng nghĩa đã được chứng nhận tuân thủ một tiêu chuẩn.
 
+## Tiêu chuẩn tài liệu
+
+Tài liệu được người đọc lướt để ra quyết định, rồi được AI hoặc đội khác đọc từng chữ để làm bước tiếp theo. Dài thì người bỏ sót; mơ hồ thì AI phải đoán. Vì vậy:
+
+- **Ngắn:** mỗi ý một câu, mỗi thông tin một nơi, chỗ khác dẫn mã. Bỏ câu dẫn, phần trống và nội dung chép lại. Chỉ viết dài khi người dùng yêu cầu "bản chi tiết".
+- **Rõ:** nêu đủ ai, điều kiện, hành động, kết quả. Thay "phù hợp", "nhanh", "hợp lệ" bằng điều kiện kiểm tra được. Với giới hạn, nói rõ đúng mốc thì sao và kiểm tra tại thời điểm nào.
+- **Dễ đọc trên Markdown:** ý chính lên trước. Bảng chỉ để so sánh các mục cùng loại, tối đa 6 cột, mỗi ô một ý ngắn; câu dài hoặc nhiều bước thì viết danh sách. Không dùng `<br>`, đường kẻ ngang trong thân bài, bảng một cột giá trị, hay hai dòng in đậm liền nhau (sẽ bị dồn thành một dòng). Không giữ lời hướng dẫn của biểu mẫu.
+- **Nhất quán:** một tên cho mỗi vai trò, đối tượng, trạng thái; mã ổn định để tài liệu sau dẫn lại.
+- **Tách điều đã chốt và chưa chốt:** thông tin chưa có nguồn được đánh dấu tại chỗ, không viết như sự thật. Điều còn là câu hỏi mở thì mọi chỗ phụ thuộc vào nó đều dẫn mã câu hỏi; không để phần này hỏi mà phần khác đã chốt. Chỉ hỏi điều làm thay đổi hành vi hoặc phạm vi, câu quan trọng nhất đứng trước.
+- **Soát như người chưa biết gì:** trước khi giao, đọc lại toàn bộ như một AI chỉ có tài liệu này. Sửa chỗ hai phần nói khác nhau, tình huống không thể xảy ra theo luồng đã viết, và chỗ phải đoán.
+- **Kết quả tự kiểm tra gói trong một dòng** cùng các mục chưa đạt, gọi bằng tên thay vì số mục vì người đọc không có checklist; không in lại checklist.
+
 ## Quy trình thực hiện (Workflow)
 
 ### Bước 1: Xác định nhánh và phạm vi
@@ -53,9 +65,9 @@ Thiếu nguồn để đối chiếu thì báo giới hạn kiểm tra. Khi hai 
 
 Đọc [biểu mẫu SRS](./references/srs-template.md) khi soạn/cập nhật. Với rà soát, dùng cấu trúc hiện có để kiểm tra độ bao phủ, không ép đổi định dạng.
 
-Giữ mã nguồn và mã SRS hiện có. Mã SRS mới dùng quy ước dự án; nếu chưa có, dùng `SRS-[SỐ]` và ghi là mã đề xuất. Các yêu cầu chức năng, dữ liệu, giao diện, chất lượng và ràng buộc cần mã để truy vết; tham chiếu chéo thay vì chép lại cùng một yêu cầu ở nhiều phần.
+Giữ mã nguồn và mã SRS hiện có. Mã SRS mới dùng quy ước dự án; nếu chưa có, dùng mã trong biểu mẫu và ghi là mã đề xuất. Các yêu cầu chức năng, dữ liệu, giao diện, chất lượng và ràng buộc cần mã để truy vết; tham chiếu chéo thay vì chép lại cùng một yêu cầu ở nhiều phần.
 
-Lập ma trận truy xuất (RTM): `Nguồn + phiên bản/mục | SRS | Loại | Bao phủ | Câu hỏi`. Kiểm tra hai chiều: mỗi nguồn trong phạm vi có đặc tả hoặc lý do chưa xử lý; mỗi yêu cầu SRS có nguồn hợp lệ. Cho phép nhiều nguồn cho một SRS và một nguồn cho nhiều SRS. Yêu cầu suy ra cần lý do, nguồn gốc và xác nhận, không tự coi là đã được duyệt.
+Lập ma trận truy xuất (RTM): `Nguồn | Mã trong tài liệu | Bao phủ | Còn thiếu`. Kiểm tra hai chiều: mỗi nguồn trong phạm vi có đặc tả hoặc lý do chưa xử lý; mỗi yêu cầu SRS có nguồn hợp lệ. Cho phép nhiều nguồn cho một SRS và một nguồn cho nhiều SRS. Yêu cầu suy ra cần lý do, nguồn gốc và xác nhận, không tự coi là đã được duyệt.
 
 Khi cập nhật, đối chiếu phiên bản cũ/mới; liệt kê SRS, contract, dữ liệu, NFR và tham chiếu kiểm thử chịu ảnh hưởng. Giữ lịch sử mã tách/gộp/ngừng dùng; phần ngoài phạm vi chỉ báo tác động.
 
@@ -65,6 +77,12 @@ Khi cập nhật, đối chiếu phiên bản cũ/mới; liệt kê SRS, contrac
 
 Dùng biểu mẫu làm nguồn cấu trúc; [checklist đầy đủ](./checklists/quality-checklist-srs.md) là nguồn duy nhất quy định chất lượng và trạng thái bàn giao.
 
+- Khi một yêu cầu có thể vi phạm nhiều điều kiện cùng lúc, nêu thứ tự kiểm tra và lỗi được trả; mỗi mã lỗi có ít nhất một kịch bản. Kịch bản không lặp lại điều bảng thứ tự kiểm tra đã nói rõ, chỉ dẫn số dòng.
+- Độ dài đi theo rủi ro: yêu cầu chỉ hiển thị dữ liệu có thể chỉ cần câu mô tả, nguồn và kết quả; dành chỗ cho phần tiền, đặt chỗ, phân quyền, tích hợp.
+- Với quy tắc phải đúng cả khi nhiều thao tác xảy ra cùng lúc, liệt kê mọi thao tác có thể phá quy tắc đó, kể cả của vai trò khác (nhân viên đóng khung giờ) và của cùng người dùng trên đối tượng khác (giới hạn số lịch, trùng giờ). Các kiểm tra này và bước ghi dữ liệu phải là một thao tác không thể chen ngang.
+- Trạng thái chờ hoặc đang xử lý phải có lối ra khi thành công, thất bại và khi hệ thống gián đoạn. Chưa rõ có tự gửi lại hay không thì là câu hỏi; không để chỗ này nói "không mất" mà chỗ khác nói "không gửi lại".
+- Phần suy ra được ghi "Suy ra" ngay tại yêu cầu đó và có câu hỏi xác nhận riêng.
+- Với thao tác tạo hoặc đổi dữ liệu mà gửi lại có thể gây tác động hai lần, đặc tả theo phần "Yêu cầu gửi lại" của biểu mẫu. Use Case chỉ nêu kết quả người dùng thấy; SRS là nơi làm rõ phần này để lập trình viên không phải đoán.
 - Đặc tả hành vi trước, sau đó contract, dữ liệu và NFR liên quan. Giữ các luồng, quy tắc, quyền hạn và kết quả lỗi từ nguồn.
 - Với API, thông điệp, tệp hoặc giao tiếp thiết bị, mô tả contract đúng loại; tái sử dụng schema đã có. Không mặc định mọi chức năng là HTTP API hay cần bảng dữ liệu vật lý.
 - Ghi dữ liệu và ràng buộc logic; tham chiếu thiết kế lưu trữ khi đã có. Chọn công nghệ, phân chia dịch vụ và cấu hình vận hành thuộc tài liệu thiết kế, không tự phát sinh từ mẫu.
@@ -83,7 +101,7 @@ Trong nhánh chỉnh sửa, sửa vấn đề giải quyết được từ ngu�
 
 ### Bước 6: Bàn giao theo nhánh
 
-- **Viết mới:** SRS, RTM, kết quả kiểm tra và câu hỏi/người cần xác nhận.
+- **Viết mới:** SRS, RTM, kết quả kiểm tra (một dòng kèm mục chưa đạt) và câu hỏi/người cần xác nhận.
 - **Cập nhật:** các nội dung trên cùng tóm tắt thay đổi, mã giữ/thêm/ngừng dùng và tác động chưa được xử lý ngoài phạm vi.
 - **Chỉ rà soát:** kết luận ngắn, phát hiện theo ảnh hưởng, vị trí/bằng chứng, đề xuất và giới hạn kiểm tra; trạng thái chỉ là khuyến nghị.
 

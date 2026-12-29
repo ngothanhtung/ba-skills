@@ -70,15 +70,15 @@ Rủi ro tổng thể: **Critical** nếu có `[CRITICAL]` về mất dữ liệ
 ```markdown
 ## 1. Tóm tắt đánh giá
 
-**Rủi ro tổng thể:** Low | Medium | High | Critical. <một câu lý do>
-**Hệ CSDL:** <tên, phiên bản; ghi "giả định" nếu input không nêu>
-**Điểm mạnh:** <bảng.cột và điều đang làm đúng>
+- **Rủi ro tổng thể:** Low | Medium | High | Critical. <một câu lý do>
+- **Hệ CSDL:** <tên, phiên bản; ghi "giả định" nếu input không nêu>
+- **Điểm mạnh:** <bảng.cột và điều đang làm đúng>
 
 | Trụ cột     | Kết quả                                           |
 | ----------- | ------------------------------------------------- |
 | 1. Thực thể | <số hiệu finding, hoặc "Đạt: lý do gắn với bảng"> |
 
-(đủ 6 dòng)
+(đủ 6 dòng; dòng này không in ra)
 
 ## 2. Danh sách lỗi & lỗ hổng
 
@@ -100,12 +100,15 @@ Rủi ro tổng thể: **Critical** nếu có `[CRITICAL]` về mất dữ liệ
 ## 3. Mã sửa đổi đề xuất
 
 <DDL/ORM đầy đủ, cùng định dạng với input; mỗi thay đổi có comment `-- C1: lý do`>
+
 **Cần xác nhận:** <giả định nghiệp vụ cần người dùng trả lời, nếu có>
 ```
 
 - Mỗi finding là một nguyên nhân gốc. Nhiều cột cùng nguyên nhân thì gộp và liệt kê đủ, luôn viết `bảng.cột`.
 - Mỗi finding có phần sửa tương ứng ở mục 3, và mỗi thay đổi ở mục 3 trỏ về một finding. Sửa cần đổi code app (tách bảng, bỏ cột) vẫn viết DDL, kèm ghi chú app phải đổi gì.
 - Danh sách enum không có trong input: lấy giá trị thấy được, ghi vào "Cần xác nhận".
+- Khi bảng có thể đã có dữ liệu: với mỗi truy vấn tìm dòng vi phạm, nêu cách xử lý đề xuất mà không làm mất dữ liệu, hoặc đưa vào "Cần xác nhận". Ghi rõ lệnh nào khóa bảng và lệnh nào không chạy được trong transaction (như `CREATE INDEX CONCURRENTLY`). Tên constraint suy đoán thì ghi là cần kiểm tra.
+- Viết ngắn để người đọc sửa được ngay: **Vấn đề** một câu, **Kịch bản lỗi** tối đa hai câu. Không lặp lại ở mục 3 điều đã giải thích ở mục 2; comment chỉ ghi mã finding và lý do ngắn.
 - Chỉ nói "đã chạy thử" khi thật sự đã chạy.
 
 **Khi input chưa có schema** (yêu cầu thiết kế bảng mới, hoặc hỏi cách ngăn dữ liệu rác/trùng/mồ côi): không có gì để liệt kê lỗi, nên trả lời theo thứ tự: (1) DDL đã áp dụng đủ 6 trụ cột, mỗi ràng buộc có comment nêu lỗi mà nó chặn; (2) bảng 6 trụ cột, mỗi dòng trỏ tới bảng.cột trong DDL vừa viết; (3) điều DB không tự chặn được và app phải làm; (4) Cần xác nhận.

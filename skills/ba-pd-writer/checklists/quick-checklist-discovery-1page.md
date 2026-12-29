@@ -27,7 +27,7 @@
 ### 2. Stakeholder Map (3 điểm)
 
 - ☐ Liệt kê ≥ 3 stakeholder chính (name + role + concern)
-- ☐ Có Influence/Interest Grid
+- ☐ Mỗi stakeholder có mức ảnh hưởng và mức quan tâm
 - ☐ Mỗi stakeholder có thông tin cần nhận từ Discovery
 
 ### 3. Opportunity Assessment (2 điểm)
@@ -79,7 +79,7 @@
 | :--- | :--- |
 | Nhảy thẳng giải pháp, bỏ qua vấn đề | Viết Problem Statement rõ ràng trước |
 | Không có baseline metrics | Xác định chỉ số hiện tại để đo improvement |
-| Không có stakeholder map | Liệt kê đủ + Influence/Interest Grid |
+| Không có stakeholder map | Liệt kê đủ, kèm mức ảnh hưởng và mức quan tâm |
 | Mô tả solution spec (API, DB) trong discovery | Chỉ nêu phương án nghiệp vụ ở mức product direction |
 | Không có Go/No-Go | Đưa ra quyết định rõ ràng: Go / No-Go / Conditional |
 | Tự suy diễn khi thiếu thông tin | Đặt câu hỏi hoặc ghi `[GIẢ ĐỊNH: ...]` |

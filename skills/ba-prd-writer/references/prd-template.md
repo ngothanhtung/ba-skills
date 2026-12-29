@@ -1,194 +1,114 @@
-# TÀI LIỆU YÊU CẦU SẢN PHẨM (PRD)
+# Biểu mẫu PRD
 
-## [Tên sản phẩm / Tính năng]
-
-**Phiên bản:** X.Y
-**Ngày:** YYYY-MM-DD
-**Tác giả:** [Họ và tên]
-**Tài liệu tham chiếu:** [BRD số X, nếu có]
+> **Cách dùng:** chép phần dưới đường kẻ, thay `[...]`, bỏ mọi lời hướng dẫn. Phần không có nội dung vẫn giữ tiêu đề và ghi một dòng "Không áp dụng" hoặc "Chưa xác định" kèm lý do.
 
 ---
 
-## 1. Tổng quan sản phẩm
+# PRD: [Tên sản phẩm / tính năng]
+
+- **Phiên bản:** [x.y], [ngày] | **Tác giả:** [Tên]
+- **Nguồn:** [BRD, biên bản họp, mô tả trực tiếp]
+
+## 1. Tổng quan
 
 ### 1.1 Mục đích
 
-[Mô tả vấn đề cần giải quyết, bối cảnh, giá trị mang lại. Viết cho người đọc chưa biết gì về dự án. 1-2 đoạn văn.]
+[2–4 câu: vấn đề, ai gặp, giá trị mang lại. Người chưa biết dự án vẫn hiểu.]
 
 ### 1.2 Phạm vi
 
-| Trong phạm vi (In-scope) | Ngoài phạm vi (Out-of-scope) |
-| :--- | :--- |
-| [Chức năng bắt buộc, phiên bản này] | [Chức năng không thuộc phiên bản này] |
+**Trong phạm vi (In-scope):**
 
-### 1.3 Đối tượng người dùng
+- [Chức năng]
 
-| Đối tượng | Vai trò | Mô tả |
-| :--- | :--- | :--- |
-| [Tên nhóm] | [Vai trò] | [Ai họ là, họ làm gì trong hệ thống] |
+**Ngoài phạm vi (Out-of-scope):**
 
-### 1.4 Lợi ích chính (Key Benefits)
+- [Chức năng]
 
-- [Lợi ích 1 — viết dạng kết quả đo lường được nếu có]
-- [Lợi ích 2]
-- [Lợi ích 3]
+**Đề xuất bổ sung** (chưa thuộc phạm vi, cần quyết định; bỏ nếu không có):
 
----
+- [Chức năng]: [lý do trong một câu]
+
+### 1.3 Người dùng
+
+- **[Nhóm]:** [Họ cần làm gì]
 
 ## 2. Yêu cầu chức năng
 
-### 2.1 [Tên nhóm chức năng / Module 1]
+Khi có nhiều FR, nhóm theo module.
 
-**FR-[mã]:** [Tên yêu cầu]
+### FR-[số]: [Tên yêu cầu] ([P0 / P1 / P2])
 
-**Mô tả nghiệp vụ:** [Mô tả bằng ngôn ngữ nghiệp vụ — hệ thống LÀM GÌ, không phải TRIỂN KHAI thế nào]
+[Một câu: hệ thống làm gì cho ai, bằng ngôn ngữ nghiệp vụ.]
 
-**Tác nhân (Actor):** [Đối tượng thực hiện hành động]
+- **Tác nhân:** [Ai] | **Kích hoạt:** [Sự kiện]
+- **Luồng chính:** (tối đa 6 bước)
+  1. [Bước]
+  2. [Bước]
+- **Luồng thay thế:** [Đường khác vẫn thành công; bỏ nếu không có. Lỗi và trường hợp biên viết ở AC]
+- **Kết quả:** [Kết quả nghiệp vụ quan sát được]
+- **Quy tắc nghiệp vụ:**
+  - BR-[số FR].1: [Mệnh đề; nếu là giả định thì thêm `[GIẢ ĐỊNH: GĐ-01]`]
 
-**Điều kiện kích hoạt (Trigger):** [Sự kiện nào khởi tạo yêu cầu này?]
+## 3. Yêu cầu phi chức năng
 
-**Luồng chính (Happy Path):**
+| Nhóm | Yêu cầu và ngưỡng | Nguồn |
+| --- | --- | --- |
+| Hiệu suất | [...] | [Nguồn / Cần xác nhận] |
+| Bảo mật | [...] | [Nguồn / Cần xác nhận] |
+| Khả dụng | [...] | [Nguồn / Cần xác nhận] |
 
-1. [Bước 1]
-2. [Bước 2]
-3. [Bước 3]
+## 4. Trải nghiệm người dùng
 
-**Luồng thay thế (Alternative Flow):**
+[Người dùng làm gì] → [thấy gì] → [làm gì tiếp] → [kết quả]
 
-- [Luồng A]: [Mô tả]
-- [Luồng B]: [Mô tả]
+[Nguyên tắc giao diện hoặc nội dung thông báo chỉ khi nguồn yêu cầu. Không vẽ wireframe.]
 
-**Kết quả mong đợi (Expected Outcome):** [Kết quả nghiệp vụ đo lường được]
+## 5. Tích hợp
 
-**Quy tắc nghiệp vụ (Business Rules):**
+| Hệ thống | Dùng để | Dữ liệu trao đổi | Ràng buộc nghiệp vụ |
+| --- | --- | --- | --- |
+| [Tên] | [...] | [...] | [...] |
 
-- [Quy tắc 1 — dạng mệnh đề, không phải thủ tục]
-- [Quy tắc 2]
+## 6. Kế hoạch phát hành
 
-**User Story liên quan:** [US-XXX]
-
-### 2.2 [Tên nhóm chức năng / Module 2]
-
-[... tiếp tục ...]
-
----
-
-## 3. Yêu cầu phi chức năng (Non-Functional Requirements)
-
-### 3.1 Hiệu suất (Performance)
-
-| Tiêu chí | Ngưỡng yêu cầu | Ghi chú |
-| :--- | :--- | :--- |
-| Thời gian phản hồi | [VD: < 2 giây cho thao tác X] | [Nếu có điều kiện cụ thể] |
-| Thông lượng | [VD: hỗ trợ X người dùng đồng thời] | [Nếu có] |
-
-### 3.2 Bảo mật (Security)
-
-| Tiêu chí | Yêu cầu | Ghi chú |
-| :--- | :--- | :--- |
-| Xác thực | [VD: Người dùng phải được xác minh danh tính trước khi truy cập] | [Nếu có] |
-| Phân quyền | [VD: Quyền thao tác được giới hạn theo vai trò nghiệp vụ] | [Nếu có] |
-| Bảo vệ dữ liệu | [VD: Dữ liệu nhạy cảm phải được bảo vệ trong quá trình sử dụng và trao đổi] | [Nếu có] |
-
-### 3.3 Khả dụng (Availability)
-
-| Tiêu chí | Yêu cầu | Ghi chú |
-| :--- | :--- | :--- |
-| Uptime | [VD: 99.5%] | [Nếu có] |
-
-### 3.4 Khả năng tương thích (Compatibility)
-
-| Tiêu chí | Yêu cầu | Ghi chú |
-| :--- | :--- | :--- |
-| Trình duyệt | [VD: Chrome, Firefox, Safari phiên bản mới nhất] | [Nếu có] |
-
----
-
-## 4. Thiết kế trải nghiệm người dùng (UX/UI Guidelines)
-
-### 4.1 Luồng người dùng chính (Key User Flows)
-
-[Mô tả bằng text hoặc ASCII flowchart các luồng quan trọng. KHÔNG vẽ wireframe chi tiết — đó là việc của UX Designer.]
-
-```text
-[Actor] → [Action 1] → [System Response 1] → [Action 2] → [System Response 2]
-```
-
-### 4.2 Quy tắc giao diện người dùng (UI Guidelines)
-
-| Nguyên tắc | Mô tả |
-| :--- | :--- |
-| [Nguyên tắc 1] | [VD: Thông báo lỗi phải hiển thị trong 3 giây] |
-| [Nguyên tắc 2] | [VD: Form validation real-time, không chờ submit] |
-
-### 4.3 Thông báo và trạng thái lỗi
-
-| Mã thông báo | Nội dung | Hành động người dùng |
-| :--- | :--- | :--- |
-| [ERR-001] | [Mô tả] | [Hướng dẫn] |
-
----
-
-## 5. Tích hợp hệ thống (Integrations)
-
-*[Chỉ mô tả nếu có tích hợp với hệ thống bên thứ ba hoặc module khác]*
-
-| Hệ thống | Chức năng tích hợp | Dữ liệu nghiệp vụ trao đổi | Ràng buộc nghiệp vụ / SLA |
-| :--- | :--- | :--- | :--- |
-| [VD: MoMo] | [Thanh toán] | [Mã giao dịch, số tiền, trạng thái] | [Thời gian xác nhận thanh toán, trạng thái phụ thuộc] |
-
----
-
-## 6. Kế hoạch phát hành / Phân kỳ triển khai (Release Plan)
-
-| Giai đoạn | Mục tiêu | FR liên quan | Thời gian ước lượng |
-| :--- | :--- | :--- | :--- |
-| [Phase 1] | [Mô tả] | FR-[mã], FR-[mã] | [X Sprint / X ngày] |
-| [Phase 2] | [Mô tả] | FR-[mã], FR-[mã] | [X Sprint / X ngày] |
-
----
+| Đợt | Mục tiêu | FR | Thời gian |
+| --- | --- | --- | --- |
+| [Đợt 1] | [...] | [FR-001] | [Đội ước lượng / Cần xác nhận] |
 
 ## 7. Rủi ro và giả định
 
 ### 7.1 Rủi ro
 
-| Rủi ro | Mức độ | Giải pháp dự phòng |
-| :--- | :--- | :--- |
-| [Rủi ro 1] | [Cao / Trung bình / Thấp] | [Cách xử lý] |
+| Rủi ro | Mức độ | Cách xử lý |
+| --- | --- | --- |
+| [...] | [Cao / Trung bình / Thấp] | [...] |
 
 ### 7.2 Giả định
 
-| Giả định | Ảnh hưởng nếu sai |
-| :--- | :--- |
-| [Giả định 1] | [Hậu quả] |
-| [Giả định 2] | [Hậu quả] |
+Nơi duy nhất ghi nội dung giả định; chỗ khác dẫn mã.
 
----
+- **GĐ-01:** [Nội dung]. Nếu sai: [hậu quả]
 
-## 8. Ma trận truy xuất yêu cầu (Requirements Traceability Matrix)
+## 8. Ma trận truy xuất
 
-| FR | Tên yêu cầu | Nguồn | Độ ưu tiên | User Story | Phase |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| FR-001 | [Tên] | [BRD / Stakeholder / Đội ngũ] | [P0/P1/P2] | [US-XXX] | [Phase 1] |
-| FR-002 | [Tên] | [BRD / Stakeholder / Đội ngũ] | [P0/P1/P2] | [US-XXX] | [Phase 1] |
-
----
+| FR | Tên | Nguồn | Ưu tiên | User Story | Đợt |
+| --- | --- | --- | --- | --- | --- |
+| FR-001 | [Tên] | [BRD / Suy ra từ FR-xxx] | [P0] | US-001 | [1] |
 
 ## 9. User Stories
 
-> **REQUIRED SUB-SKILL:** Dùng `ba-user-story-acceptance-criteria-writer` cho phần này. Mỗi User Story phải được gắn với FR tương ứng trong ma trận truy xuất (Section 8) và có tối thiểu 3 Acceptance Criteria dạng Given-When-Then: Happy Path, Edge Case / Business Rule Validation, Error Path.
+Viết theo skill `ba-user-story-acceptance-criteria-writer`. FR đợt đầu có tối thiểu 3 AC; FR đợt sau chỉ cần câu story.
 
----
+### US-[số] (FR-[số]): [Mục tiêu]
+
+**As a** [vai trò], **I want to** [mục tiêu], **so that** [giá trị].
+
+- **AC-01 (thông thường):** **Given** [...], **When** [...], **Then** [...]
+- **AC-02 (biên / quy tắc):** **Given** [...], **When** [...], **Then** [...]
+- **AC-03 (lỗi):** **Given** [...], **When** [...], **Then** [...]
 
 ## 10. Phụ lục
 
-### 10.1 Thuật ngữ
-
-| Thuật ngữ | Định nghĩa |
-| :--- | :--- |
-| [Thuật ngữ 1] | [Định nghĩa] |
-
-### 10.2 Tài liệu tham khảo
-
-- [Tài liệu 1 — đường dẫn hoặc mô tả]
-- [Tài liệu 2 — đường dẫn hoặc mô tả]
+- **Thuật ngữ:** [Từ] là [định nghĩa]
+- **Tài liệu tham khảo:** [Tên, đường dẫn]

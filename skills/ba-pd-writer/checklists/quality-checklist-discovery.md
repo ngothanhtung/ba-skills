@@ -14,15 +14,15 @@
   - ✅ đầy đủ / ⚠️ thiếu 1 tiêu chí / ❌ không có
 
 - [ ] **1.3 Baseline Metrics** — Có chỉ số hiện tại để đo lường improvement?
-  - ✅ có chỉ số định lượng / ⚠️ có nhưng mơ hồ / ❌ không có
+  - ✅ có chỉ số định lượng từ nguồn, hoặc ghi "Chưa đo" kèm cách đo / ⚠️ có nhưng mơ hồ hoặc không rõ nguồn / ❌ không có
 
 ## 2. Stakeholder Map (/3)
 
 - [ ] **2.1 Stakeholder Identification** — Tất cả stakeholder chính được liệt kê (name, role, concern)?
   - ✅ đầy đủ (≥ 3) / ⚠️ thiếu / ❌ không có
 
-- [ ] **2.2 Influence/Interest Grid** — Phân loại theo ảnh hưởng (cao/thấp) × quan tâm (cao/thấp)?
-  - ✅ có grid đầy đủ / ⚠️ thiếu / ❌ không có
+- [ ] **2.2 Influence/Interest** — Mỗi stakeholder được phân loại theo ảnh hưởng (cao/thấp) × quan tâm (cao/thấp)?
+  - ✅ phân loại đủ / ⚠️ thiếu / ❌ không có
 
 - [ ] **2.3 Information Needs** — Mỗi stakeholder chính có thông tin cần nhận từ discovery?
   - ✅ có cho tất cả / ⚠️ thiếu / ❌ không có
@@ -53,8 +53,8 @@
 
 ## 6. Prioritization & Decision (/2)
 
-- [ ] **6.1 Impact/Effort Matrix** — Có matrix 2x2 hoặc scoring (ICE/RICE)?
-  - ✅ có matrix rõ / ⚠️ sơ sài / ❌ không có
+- [ ] **6.1 Impact/Effort Matrix** — Mỗi phương án có tác động, công sức và hành động (bảng hoặc ICE/RICE)?
+  - ✅ đủ cho mọi phương án / ⚠️ sơ sài / ❌ không có
 
 - [ ] **[CRITICAL] 6.2 Go/No-Go** — Có kết luận rõ ràng (Go / No-Go / Conditional)?
   - ✅ rõ ràng + lý do / ⚠️ mơ hồ / ❌ không có

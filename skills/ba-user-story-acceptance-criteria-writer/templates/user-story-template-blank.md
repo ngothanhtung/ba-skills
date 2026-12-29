@@ -1,104 +1,67 @@
-# Biểu mẫu Câu chuyện người dùng & Tiêu chí Nghiệm thu
+# Biểu mẫu User Story và Acceptance Criteria
 
-Dùng cho một US; lặp lại cho từng story trong phạm vi. Thay phần trong ngoặc bằng thông tin có căn cứ; giữ `[CẦN XÁC NHẬN: ...]` nếu chưa biết. Các chỗ trống không được tính là yêu cầu hoàn chỉnh.
-
-Đọc [checklist chất lượng](../checklists/quality-checklist.md) để áp dụng quy tắc và trạng thái; xem [ví dụ đã điền](./user-story-template-example.md) khi cần minh họa. Biểu mẫu này chỉ quy định cách trình bày, không tạo thêm điều kiện đạt.
+> **Cách dùng:** chép phần "Bản gọn" cho mỗi story, thay `[...]`, bỏ mục không có nội dung và mọi lời hướng dẫn. Điều chưa biết ghi `[CẦN XÁC NHẬN: ...]`. Chỉ thêm "Phần hồ sơ" khi cần phê duyệt hoặc người dùng muốn bản chi tiết. Điều kiện đạt theo [checklist](../checklists/quality-checklist.md); bài mẫu ở [ví dụ đã điền](./user-story-template-example.md).
 
 ---
 
-## Câu chuyện người dùng US-[MÃ_TÍNH_NĂNG]-[MÃ_SỐ]: [Mục tiêu nghiệp vụ]
+## Bản gọn (mặc định)
 
-**As a** [Vai trò và hoàn cảnh liên quan]
+### US-[TÍNH_NĂNG]-[SỐ]: [Mục tiêu nghiệp vụ]
 
-**I want to** [Hành động hoặc kết quả mong muốn]
+**As a** [vai trò và hoàn cảnh], **I want to** [điều muốn làm], **so that** [giá trị nhận được].
 
-**So that** [Giá trị người dùng hoặc doanh nghiệp nhận được]
+**Nguồn:** [FR hoặc mô tả] | **Ưu tiên:** [Theo nguồn / Cần xác nhận] | **Trạng thái:** [Draft / Review / Approved]
 
----
+#### AC-01: [Tình huống thông thường]
 
-### Siêu dữ liệu (Metadata)
+- **Given** [vai trò, trạng thái và dữ liệu ban đầu]
+- **When** [một sự kiện]
+- **Then** [kết quả quan sát được]
 
-| Trường                            | Giá trị                         | Căn cứ / Ghi chú                                                                                        |
-| --------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Epic / Feature**                | [Tên tính năng]                 |                                                                                                         |
-| **Nguồn / FR**                    | [Mã FR có sẵn hoặc mô tả nguồn] | [Tài liệu, mục hoặc yêu cầu người dùng]                                                                 |
-| **Phạm vi**                       | [Bao gồm / Không bao gồm]       | [Quy tắc liên quan]                                                                                     |
-| **Độ ưu tiên (MoSCoW)**           | [Theo nguồn / Cần xác nhận]     | Must: cần có; Should: quan trọng; Could: có thể thêm; Won't: ngoài đợt này. Ghi lý do và người xác nhận |
-| **Ước lượng (Estimate)**          | [Đội cung cấp / Cần xác nhận]   | [Nguồn đánh giá, không tự đặt số]                                                                       |
-| **Phiên bản**                     | [Mã phiên bản hoặc ngày sửa]    |                                                                                                         |
-| **Trạng thái (Status)**           | Draft                           | [Kết luận theo checklist]                                                                               |
-| **Người phê duyệt (Approved By)** | [Chưa có / Người đã xác nhận]   | [Căn cứ phê duyệt phiên bản này]                                                                        |
-| **Ngày phê duyệt**                | [Chưa có / Ngày thực tế]        |                                                                                                         |
+#### AC-02: [Tình huống biên hoặc quy tắc nghiệp vụ]
 
----
+- **Given** [điều kiện biên]
+- **When** [một sự kiện]
+- **Then** [kết quả theo quy tắc]
 
-### Truy vết khi có nhiều yêu cầu hoặc phân rã
+#### AC-03: [Tình huống lỗi hoặc bị từ chối]
 
-Chỉ thêm bảng này một lần cho cả bộ story khi cần; giữ mã theo quy ước nguồn.
+- **Given** [điều kiện gây lỗi]
+- **When** [một sự kiện]
+- **Then** [lý do người dùng nhận được]
+- **And** [dữ liệu giữ nguyên hay thay đổi]
 
-| Nguồn / FR / US cũ    | US tương ứng                     | Tình trạng bao phủ                   | Lý do chưa xử lý / Câu hỏi |
-| --------------------- | -------------------------------- | ------------------------------------ | -------------------------- |
-| [Mã hoặc mô tả nguồn] | [US hiện có hoặc mã mới đề xuất] | [Đã bao phủ / Một phần / Chưa xử lý] | [Nếu có]                   |
+**INVEST:** [Đạt cả 6 / tiêu chí chưa đạt hoặc cần xác nhận, kèm lý do]
 
----
+**Câu hỏi mở:**
 
-### Tự đánh giá theo tiêu chí INVEST
-
-Điền theo [hướng dẫn INVEST](../references/invest-criteria.md); mỗi dòng có căn cứ và việc cần làm rõ nếu có.
-
-| Tiêu chí                              | Đạt / Cần cải thiện / Cần xác nhận | Căn cứ / Hướng xử lý |
-| ------------------------------------- | ---------------------------------- | -------------------- |
-| **I — Independent (Độc lập)**         | [Trạng thái]                       | [Căn cứ]             |
-| **N — Negotiable (Có thể thảo luận)** | [Trạng thái]                       | [Căn cứ]             |
-| **V — Valuable (Có giá trị)**         | [Trạng thái]                       | [Căn cứ]             |
-| **E — Estimable (Ước lượng được)**    | [Trạng thái]                       | [Căn cứ]             |
-| **S — Small (Nhỏ gọn)**               | [Trạng thái]                       | [Căn cứ]             |
-| **T — Testable (Kiểm tra được)**      | [Trạng thái]                       | [Căn cứ]             |
+- [Câu hỏi] | Người trả lời: [vai trò]
 
 ---
 
-### Tiêu chí nghiệm thu (Acceptance Criteria)
+## Phần hồ sơ (khi cần phê duyệt)
 
-Dùng các ô dưới đây theo Q04–Q10 trong checklist. Giữ mã AC cũ khi bổ sung; thêm kịch bản nếu nguồn còn trường hợp bắt buộc chưa bao phủ.
+- **Phạm vi:** [Bao gồm / Không bao gồm]
+- **Phụ thuộc:** [US hoặc điều kiện]
+- **Giả định:** [Chưa xác nhận]
+- **Ước lượng:** [Do đội cung cấp]
+- **Definition of Done:** [Dẫn thỏa thuận của đội]
+- **Phiên bản:** [x.y], [ngày] | **Phê duyệt:** [Chưa có / người, ngày, phiên bản]
+- **Thay đổi:** [Nội dung; mã cũ → mã mới]
 
-#### [Mã US]/AC-01: [Kịch bản thông thường — Happy path]
-
-- **Given** [Vai trò, trạng thái và dữ liệu ban đầu]
-- **When** [Sự kiện kích hoạt]
-- **Then** [Kết quả nghiệp vụ quan sát được]
-- **And** [Kết quả cùng kịch bản, nếu cần]
-
-#### [Mã US]/AC-02: [Kịch bản biên hoặc xác thực nghiệp vụ — Edge/Validation]
-
-- **Given** [Điều kiện biên hoặc quy tắc đang được kiểm tra]
-- **When** [Sự kiện kích hoạt]
-- **Then** [Kết quả theo quy tắc đã xác nhận]
-
-#### [Mã US]/AC-03: [Kịch bản xử lý lỗi — Error/Negative]
-
-- **Given** [Điều kiện lỗi liên quan đến story]
-- **When** [Sự kiện kích hoạt]
-- **Then** [Lý do và kết quả người dùng nhận biết được]
-- **And** [Dữ liệu hoặc trạng thái được giữ hay thay đổi theo quy tắc nguồn]
-
-### Kết quả kiểm tra tài liệu
-
-Sau khi áp dụng toàn bộ [checklist](../checklists/quality-checklist.md), ghi các mục chưa đạt hoặc cần xác nhận. Không sao chép một danh sách được đánh dấu đạt sẵn.
-
-| Mã mục / US / AC      | Kết quả                        | Căn cứ            | Hành động / Người cần xác nhận |
-| --------------------- | ------------------------------ | ----------------- | ------------------------------ |
-| [Qxx và mã liên quan] | [Cần cải thiện / Cần xác nhận] | [Nội dung cụ thể] | [Việc tiếp theo]               |
-
-**Kết luận:** [Draft / Review / Approved theo quy tắc checklist].
+| INVEST | Kết quả | Căn cứ hoặc việc cần làm |
+| --- | --- | --- |
+| Independent | [Đạt / Cần cải thiện / Cần xác nhận] | [...] |
+| Negotiable | [...] | [...] |
+| Valuable | [...] | [...] |
+| Estimable | [...] | [...] |
+| Small | [...] | [...] |
+| Testable | [...] | [...] |
 
 ---
 
-### Ghi chú (Notes)
+## Truy vết (một bảng cho cả bộ, khi có nhiều FR hoặc tách story)
 
-| Loại                            | Nội dung                                                          |
-| ------------------------------- | ----------------------------------------------------------------- |
-| **Sự phụ thuộc (Dependencies)** | [Mã US hoặc điều kiện đã có / Chưa rõ / Không có theo nguồn]      |
-| **Giả định (Assumptions)**      | [Giả định được cho phép, chưa xác nhận / Không có]                |
-| **Câu hỏi mở (Open Questions)** | [Câu hỏi và người cần trả lời]                                    |
-| **Definition of Done (DoD)**    | [Tham chiếu thỏa thuận của đội nếu có / Chưa được cung cấp]       |
-| **Lịch sử thay đổi**            | [Nội dung sửa, mã cũ → mới nếu có; phê duyệt của phiên bản trước] |
+| Nguồn / US cũ | US | Bao phủ | Câu hỏi hoặc lý do |
+| --- | --- | --- | --- |
+| [FR-001] | [US-...] | [Đủ / Một phần / Chưa] | [...] |

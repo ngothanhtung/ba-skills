@@ -1,82 +1,47 @@
-# TEST CASE SUITE
+# Biểu mẫu Test Case
 
-## [Tên tính năng / Module]
-
-**Phiên bản:** X.Y
-**Ngày:** YYYY-MM-DD
-**Người viết:** [Họ và tên]
-**Nguồn:** [PRD / US / AC / UC / SRS]
-**Phạm vi:** [In-scope / Out-of-scope]
+> **Cách dùng:** chép phần dưới đường kẻ, thay `[...]`, bỏ mục không có nội dung và mọi lời hướng dẫn. Điều chưa biết ghi `[CHƯA XÁC ĐỊNH: ...]` tại chỗ và đưa vào Risk & Gap.
 
 ---
 
-## 1. Tổng quan kiểm thử
+# Test Case: [Tên tính năng]
 
-### 1.1 Mục tiêu
+- **Phiên bản:** [x.y], [ngày] | **Người viết:** [Tên]
+- **Nguồn:** [PRD / US / AC / UC / SRS, phiên bản]
+- **Trong phạm vi:** [...]
+- **Ngoài phạm vi:** [...]
+- **Vai trò:** [...] | **Môi trường:** [...] | **Phụ thuộc:** [...]
 
-[Kiểm chứng hành vi nào, cho vai trò nào, trong bối cảnh nào.]
+## 1. Dữ liệu test
 
-### 1.2 Phạm vi kiểm thử
+Chỉ gồm dữ liệu dùng từ hai test case trở lên.
 
-| In-scope | Out-of-scope |
-| :--- | :--- |
-| [Luồng/chức năng sẽ test] | [Luồng/chức năng không test trong suite này] |
+| Mã | Dữ liệu | Cách chuẩn bị |
+| --- | --- | --- |
+| TD-01 | [Giá trị cụ thể] | [Qua giao diện / nạp thẳng] |
 
-### 1.3 Vai trò và môi trường
+## 2. Test case
 
-| Hạng mục | Giá trị |
-| :--- | :--- |
-| Actor/Role | [VD: Admin, Customer, Staff] |
-| Môi trường | [UAT / Staging / Production-like] |
-| Dependency | [Hệ thống phụ thuộc / CHƯA XÁC ĐỊNH] |
+Nhóm theo luồng hoặc User Story, mức P0 trước.
 
----
+### TC-001: [Một hành vi được kiểm chứng]
 
-## 2. Test Data
+`[AC-01]` · `[P0]` · `[Functional]`
 
-| Data ID | Mục đích | Dữ liệu | Ghi chú |
-| :--- | :--- | :--- | :--- |
-| TD-001 | [Happy path] | [Input cụ thể] | [Điều kiện chuẩn bị] |
-| TD-002 | [Edge/Error] | [Input cụ thể] | [Điều kiện chuẩn bị] |
+- **Chuẩn bị:** [Trạng thái ban đầu, dữ liệu, TD-01]
+- **Bước:**
+  1. [Hành động]
+  2. [Hành động] → [kết quả riêng của bước, nếu có]
+- **Kết quả mong đợi:**
+  - [Điều phải thay đổi, quan sát ở đâu]
+  - [Điều phải giữ nguyên]
 
----
+## 3. Độ bao phủ
 
-## 3. Test Cases
+| Nguồn | Kịch bản | Test case | Tình trạng |
+| --- | --- | --- | --- |
+| AC-01 | [Mô tả ngắn] | TC-001 | [Đủ / Một phần / Chưa] |
 
-### TC-[mã]: [Tên test case]
+## 4. Risk & Gap
 
-| Trường | Nội dung |
-| :--- | :--- |
-| Traceability | [FR-001 / US-001 / AC-001 / UC-001 / SRS-001] |
-| Priority | [P0 / P1 / P2] |
-| Test Type | [Functional / UAT / Smoke / Regression / Integration / Permission / Negative] |
-| Scenario | [Happy Path / Edge Case / Error Path / Permission / Data Validation] |
-| Preconditions | [Điều kiện trước khi test] |
-| Test Data | [TD-001 hoặc dữ liệu cụ thể] |
-
-#### Steps & Expected Results
-
-| Step | Action | Expected Result |
-| :---: | :--- | :--- |
-| 1 | [Người dùng/hệ thống thực hiện gì] | [Kết quả mong đợi đo được] |
-| 2 | [Bước tiếp theo] | [Kết quả mong đợi] |
-
-**Postconditions:** [Trạng thái hệ thống sau test]
-
----
-
-## 4. Coverage Matrix
-
-| Source ID | Requirement / Scenario | Test Case ID | Coverage Type | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| AC-001 | [Happy path] | TC-001 | Positive | Covered |
-| AC-002 | [Business validation] | TC-002 | Edge | Covered |
-| AC-003 | [Error handling] | TC-003 | Negative | Covered |
-
----
-
-## 5. Risk & Gap
-
-| Gap / Risk | Ảnh hưởng | Cách xử lý |
-| :--- | :--- | :--- |
-| [CHƯA XÁC ĐỊNH: thiếu test data] | [Không thể execute] | [Cần PO/QA xác nhận] |
+- **[Điều còn thiếu]:** ảnh hưởng [TC nào]; cần [ai] xác nhận [điều gì]

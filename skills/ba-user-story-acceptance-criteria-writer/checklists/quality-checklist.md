@@ -47,7 +47,7 @@ Không tạo dữ liệu, phê duyệt hay kết quả kiểm thử để làm c
 
 ## D. INVEST và bàn giao
 
-- [ ] **Q11 — Sáu tiêu chí INVEST:** Có đánh giá I, N, V, E, S, T và căn cứ theo [hướng dẫn INVEST](../references/invest-criteria.md). Đánh dấu Cần xác nhận khi chưa có thông tin, nhất là khả năng ước lượng và quy mô do đội thực hiện đánh giá.
+- [ ] **Q11 — Sáu tiêu chí INVEST:** Đã đánh giá I, N, V, E, S, T theo [hướng dẫn INVEST](../references/invest-criteria.md). Bản gọn chỉ ghi tiêu chí chưa đạt hoặc cần xác nhận kèm căn cứ. Đánh dấu Cần xác nhận khi chưa có thông tin, nhất là khả năng ước lượng và quy mô do đội thực hiện đánh giá.
 - [ ] **Q12 — Phân rã có giá trị:** Khi chia nhỏ, mỗi US vẫn có mục tiêu sử dụng được và đủ ba nhóm AC ở Q04; giữ điều kiện hợp lệ, quyền hạn và xử lý lỗi cần thiết trong cùng phạm vi.
 - [ ] **Q13 — Thông tin bàn giao có nguồn:** Mức ưu tiên và ước lượng có căn cứ hoặc được ghi cần xác nhận. Phê duyệt chỉ ghi khi có bằng chứng; ghi "Chưa có" là hợp lệ khi chờ duyệt. Các mục kiểm thử và Definition of Done chỉ được dẫn từ thỏa thuận có sẵn; không tự đánh dấu sản phẩm đã hoàn thành.
 - [ ] **Q14 — Bao phủ yêu cầu nguồn:** Với nhiều FR/US, mọi mục trong phạm vi có ánh xạ hoặc lý do chưa xử lý; thay đổi không làm mất yêu cầu đã có.

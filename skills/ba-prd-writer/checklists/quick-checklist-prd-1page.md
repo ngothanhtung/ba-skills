@@ -11,8 +11,8 @@
 | ☐ | **Không có chi tiết kỹ thuật trong FR** | CTRL+F tìm "API", "database", "endpoint", "schema", "framework", "protocol", "Redis", "SQL", "JWT", "HTTP" — nếu tìm thấy → SAI |
 | ☐ | **Out-of-scope liệt kê rõ ràng** | Bảng In-scope/Out-of-scope không được trống, Out-scope ≥ 1 mục |
 | ☐ | **Mỗi FR P0/P1 có User Story trong RTM** | Đọc Section 8 (RTM), kiểm tra mỗi FR P0/P1 có cột User Story điền đầy đủ |
-| ☐ | **Mỗi User Story có ≥ 3 AC Given-When-Then** | Ít nhất 3 AC: Happy Path, Edge Case, Error Path — mỗi AC phải có đủ 3 dòng Given/When/Then |
-| ☐ | **Giả định được đánh dấu** | CTRL+F "[GIẢ ĐỊNH:" — mọi giả định phải xuất hiện ở đây, không được lẫn trong nội dung chính |
+| ☐ | **Mỗi User Story của đợt phát hành đầu có ≥ 3 AC Given-When-Then** | Ít nhất 3 AC: Happy Path, Edge Case, Error Path — mỗi AC phải có đủ 3 dòng Given/When/Then |
+| ☐ | **Giả định được đánh dấu** | CTRL+F "[GIẢ ĐỊNH:" — mỗi chỗ dùng giả định dẫn mã GĐ có trong mục 7.2 |
 
 ---
 
@@ -27,15 +27,16 @@
 
 - ☐ Mỗi FR có mã FR-[số]
 - ☐ FR không chứa thuật ngữ kỹ thuật
-- ☐ Mỗi FR có đủ: Actor, Trigger, Happy Path, Alt Flow, Expected Outcome
+- ☐ Mỗi FR có đủ: Actor, Trigger, Happy Path, Expected Outcome (Alt Flow khi có)
+- ☐ Không có FR ngoài phạm vi nguồn
 - ☐ Mỗi FR có ≥ 1 Business Rule
 - ☐ FR nhóm theo module logic
 - ☐ FR đủ nhỏ để test trong 1 Sprint
 
 ### 3. NFR (2 điểm)
 
-- ☐ Có ≥ 3 tiêu chí: Hiệu suất, Bảo mật, Khả dụng
-- ☐ Mỗi NFR có ngưỡng đo được (số cụ thể)
+- ☐ Xét đủ 3 nhóm: Hiệu suất, Bảo mật, Khả dụng
+- ☐ Mỗi NFR có ngưỡng từ nguồn hoặc ghi "Cần xác nhận"
 
 ### 4. UX/UI (2 điểm)
 
@@ -50,7 +51,7 @@
 
 - ☐ FR P0/P1 có US trong RTM
 - ☐ Mỗi US đạt INVEST
-- ☐ Mỗi US có ≥ 3 AC Given-When-Then
+- ☐ Mỗi US của đợt phát hành đầu có ≥ 3 AC Given-When-Then
 - ☐ RTM đủ cột: FR, Tên, Nguồn, Ưu tiên, US, Phase
 
 ### 7. Rủi ro & Giả định (2 điểm)

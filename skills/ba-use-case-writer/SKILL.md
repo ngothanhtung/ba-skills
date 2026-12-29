@@ -28,6 +28,18 @@ Giúp IT Business Analyst phân tích và viết Use Case theo template 13 trư�
 
 ---
 
+## Tiêu chuẩn tài liệu
+
+Tài liệu được người đọc lướt để ra quyết định, rồi được AI hoặc đội khác đọc từng chữ để làm bước tiếp theo. Dài thì người bỏ sót; mơ hồ thì AI phải đoán. Vì vậy:
+
+- **Ngắn:** mỗi ý một câu, mỗi thông tin một nơi, chỗ khác dẫn mã. Bỏ câu dẫn, phần trống và nội dung chép lại. Chỉ viết dài khi người dùng yêu cầu "bản chi tiết".
+- **Rõ:** nêu đủ ai, điều kiện, hành động, kết quả. Thay "phù hợp", "nhanh", "hợp lệ" bằng điều kiện kiểm tra được. Với giới hạn, nói rõ đúng mốc thì sao và kiểm tra tại thời điểm nào.
+- **Dễ đọc trên Markdown:** ý chính lên trước. Bảng chỉ để so sánh các mục cùng loại, tối đa 6 cột, mỗi ô một ý ngắn; câu dài hoặc nhiều bước thì viết danh sách. Không dùng `<br>`, đường kẻ ngang trong thân bài, bảng một cột giá trị, hay hai dòng in đậm liền nhau (sẽ bị dồn thành một dòng). Không giữ lời hướng dẫn của biểu mẫu.
+- **Nhất quán:** một tên cho mỗi vai trò, đối tượng, trạng thái; mã ổn định để tài liệu sau dẫn lại.
+- **Tách điều đã chốt và chưa chốt:** thông tin chưa có nguồn được đánh dấu tại chỗ, không viết như sự thật. Điều còn là câu hỏi mở thì mọi chỗ phụ thuộc vào nó đều dẫn mã câu hỏi; không để phần này hỏi mà phần khác đã chốt. Chỉ hỏi điều làm thay đổi hành vi hoặc phạm vi, câu quan trọng nhất đứng trước.
+- **Soát như người chưa biết gì:** trước khi giao, đọc lại toàn bộ như một AI chỉ có tài liệu này. Sửa chỗ hai phần nói khác nhau, tình huống không thể xảy ra theo luồng đã viết, và chỗ phải đoán.
+- **Kết quả tự kiểm tra gói trong một dòng** cùng các mục chưa đạt, gọi bằng tên thay vì số mục vì người đọc không có checklist; không in lại checklist.
+
 ## Quy trình 4 bước
 
 ```text
@@ -97,13 +109,13 @@ Nếu step không có actor lẫn UI → đó là design detail, không thuộc 
 
 - **Chế độ A**: Xác nhận phạm vi bằng 1 câu, hỏi người dùng xác nhận trước Bước 3
   > "Phạm vi: mức mục tiêu người dùng. Tác nhân chính: [X]. Mục tiêu: [Y]. Ranh giới hệ thống: [Z]. Bạn xác nhận để tôi viết tiếp?"
-- **Chế độ B**: Bảng danh sách Use Case:
+- **Chế độ B**: Danh sách Use Case, nhóm theo tác nhân chính:
 
-```text
-| Mã Use Case | Tên Use Case             | Tác nhân chính     | Ưu tiên  |
-|-------------|-------------------------|--------------------|----------|
-| UC-PROJ-01  | Tạo dự án mới           | Quản lý dự án      | Cao      |
-| UC-TASK-01  | Giao công việc          | Quản lý dự án      | Cao      |
+```markdown
+**Quản lý dự án**
+
+- **UC-PROJ-01:** Tạo dự án mới (ưu tiên Cao)
+- **UC-TASK-01:** Giao công việc (ưu tiên Cao)
 ```
 
 → Hỏi: "Bạn muốn viết chi tiết Use Case nào trước?"
@@ -112,9 +124,9 @@ Nếu step không có actor lẫn UI → đó là design detail, không thuộc 
 
 ## Bước 3 — Viết Use Case (13 trường, theo nhóm)
 
-Đọc và sao chép cấu trúc từ `templates/use-case-template.md`. Đây là nguồn duy nhất cho tên trường, bố cục và quy ước mã, để mọi Use Case trong cùng dự án có hình thức giống nhau.
+Đọc và sao chép cấu trúc từ `templates/use-case-template.md`. Use Case viết bằng tiêu đề và danh sách, không dùng bảng: các bước và ngoại lệ là văn bản đọc theo thứ tự, đưa vào ô bảng sẽ khó đọc. Biểu mẫu là nguồn duy nhất cho tên trường, bố cục và quy ước mã, để mọi Use Case trong cùng dự án có hình thức giống nhau.
 
-13 trường nội dung: Tác nhân, Mô tả, Điều kiện tiên quyết, Điều kiện kết quả, Mức ưu tiên, Tần suất sử dụng, Quy trình chính, Quy trình thay thế, Ngoại lệ, Bao gồm, Yêu cầu đặc biệt, Giả định, Ghi chú và vấn đề mở. Phần định danh (mã, tên, người tạo, ngày) đứng trước 13 trường này.
+13 trường nội dung: Tác nhân, Mô tả, Điều kiện tiên quyết, Điều kiện kết quả, Mức ưu tiên, Tần suất sử dụng, Quy trình chính, Quy trình thay thế, Ngoại lệ, Bao gồm, Yêu cầu đặc biệt, Giả định, Ghi chú và vấn đề mở. Phần định danh (mã, tên, người tạo, ngày) đi kèm ở đầu. Trường không có nội dung thì bỏ khỏi bản giao, trừ khi thiếu nó là một vấn đề mở.
 
 ### 5 nhóm — viết tuần tự, dừng sau mỗi nhóm
 
@@ -141,7 +153,7 @@ Nếu step không có actor lẫn UI → đó là design detail, không thuộc 
 - ✅ "Project Manager has logged in and has permission to create projects in the workspace"
 - ❌ "Project Manager is motivated to work" (không verify được)
 
-**Postconditions**: Trạng thái system **SAU KHI** Use Case hoàn thành thành công. Verify được.
+**Postconditions**: Trạng thái system **SAU KHI** Use Case hoàn thành thành công. Verify được. Chỉ ghi điều hệ thống tự bảo đảm được và đúng với mọi exception mà kết quả chính vẫn giữ: nếu lịch hẹn vẫn hợp lệ khi SMS lỗi, ghi "yêu cầu gửi SMS đã được ghi nhận", không ghi "SMS đã tới người nhận".
 
 - ✅ "Project record is created with status='Active' and project members are notified"
 - ❌ "Project Manager is satisfied"
@@ -154,48 +166,33 @@ Nếu step không có actor lẫn UI → đó là design detail, không thuộc 
 - ✅ "1. Project Manager clicks 'Create Project'. 2. System displays the project creation form. 3. Project Manager fills in project details and clicks 'Save'."
 - ❌ "1. If Project Manager has admin role, show all options; otherwise show limited options…" (branching nhúng)
 
-**Alternative Courses**: Đường đi khác nhưng **vẫn dẫn đến thành công**. Định dạng: `UC-XX-YY.TT.N`, mở đầu bằng "Tại bước Y, nếu [điều kiện]" và ghi rõ bước quay về.
+**Alternative Courses**: Đường đi khác nhưng **vẫn dẫn đến thành công**. Định dạng: `UC-XX-YY.TT.N`, mở đầu bằng "Tại bước Y, nếu [điều kiện]" và ghi rõ đúng một bước quay về; hai đích khác nhau thì tách thành hai quy trình.
 
-**Exceptions**: Trường hợp **thất bại** (lỗi, validation fail, timeout). Định dạng: `UC-XX-YY.NL.N`. Mỗi exception cần: trigger + system response + final state.
+**Exceptions**: Trường hợp **thất bại** (lỗi, validation fail, timeout). Định dạng: `UC-XX-YY.NL.N`. Mỗi exception cần: trigger + system response + final state. Khi cho thử lại, quay về bước vẫn chạy lại đủ các kiểm tra trước khi ghi dữ liệu. Nếu không chắc dữ liệu đã được ghi chưa (hết thời gian chờ, phiên hết hạn sau khi gửi), không khẳng định "chưa tạo"; nêu cách người dùng biết kết quả thật.
+
+Với bước tạo hoặc đổi dữ liệu, tách hai tình huống dễ bị lẫn:
+
+- **Người khác làm trước:** ví dụ khung giờ đã có người khác giữ. Trigger phải ghi rõ là *người khác*.
+- **Chính người đó gửi lại** (bấm hai lần, mất kết nối), dù lần đầu đã xong hay còn đang xử lý: có tối đa một bản ghi và một lần thông báo; người dùng nhận đúng kết quả của lần đầu, dù là thành công hay bị từ chối, và không bao giờ bị từ chối vì chính bản ghi của mình. Lần đầu gặp lỗi kỹ thuật thì người dùng được thử lại. Trigger phải bao gồm mọi trường hợp mà phần phản hồi nhắc đến.
+
+Use Case chỉ nêu kết quả người dùng thấy. Cách nhận biết "cùng một yêu cầu" và cách phản hồi khi lần đầu còn đang xử lý thuộc SRS: ghi "chi tiết ở SRS" (dẫn mã nếu đã có), không tự đặt cơ chế.
 
 **Includes**: Use Case con được gọi bởi Use Case hiện tại. Ví dụ: Use Case "Enroll" includes Use Case "Process payment".
 
-**Special Requirements**: Non-Functional Requirements riêng cho Use Case này — Performance ("catalog loads ≤ 2s"), Security ("TLS 1.3"), Usability, Compliance…
+**Special Requirements**: Chỉ ghi Non-Functional Requirements riêng cho Use Case này và có căn cứ; bỏ nhóm không có nội dung — Performance ("catalog loads ≤ 2s"), Security ("TLS 1.3"), Usability, Compliance…
 
 **Assumptions**: Giả định trong phân tích. Khác với Precondition — precondition là hard requirement; assumption là belief chưa verified.
 
-**Notes and Issues**: Định dạng `[CĐ-N] câu hỏi | Người phụ trách | Hạn | Giải pháp`. Chưa biết người phụ trách hoặc hạn thì ghi "Chưa xác định".
+**Notes and Issues**: Định dạng `[CĐ-N] câu hỏi | Người phụ trách | Hạn | Giải pháp`. Bỏ cột chưa có thông tin. Chỉ ghi vấn đề làm đổi luồng, quy tắc hoặc phạm vi, thường không quá 7; điều đã nằm trong Giả định thì không hỏi lại, chỉ dẫn mã.
 
 ---
 
 ## Bước 4 — Validate (checklist 20 điểm)
 
-**LUÔN chạy checklist TRƯỚC KHI bàn giao Use Case.** Chi tiết đầy đủ tại `references/quality-checklist.md`.
+Chạy đủ 20 mục C1–C20 trong `references/quality-checklist.md` trước khi bàn giao. Sửa ngay các lỗi sửa được từ nguồn.
 
-| # | Item | Mô tả |
-|---|------|-------|
-| C1 | Verb + Object | Use Case Name đúng format |
-| C2 | Coffee-break test | Use Case ở user-goal level |
-| C3 | Unique ID | Use Case ID nhất quán với naming convention |
-| C4 | 1 Actor, 1 Goal | Đúng Rule 3 |
-| C5 | System boundary | Không trộn lẫn với Use Case khác |
-| C6 | Specific actor | Không phải "User" |
-| C7 | WHY + WHAT + OUTCOME | Description đầy đủ |
-| C8 | Frequency quantified | Không phải "sometimes" |
-| C9 | Preconditions verifiable | Không phải disguised business rule |
-| C10 | Postconditions cover success | Tất cả system state changes |
-| C11 | Preconditions ≠ Assumptions | Phân biệt rõ hai trường này |
-| C12 | One action per step | Normal Course không nhét nhiều action |
-| C13 | Actor/System alternating | Subject rõ ràng ở mỗi step |
-| C14 | No embedded if/else/loop | Không branching trong Normal Course |
-| C15 | Flow complete | Trigger → postcondition, không dây chuyền |
-| C16 | AC specifies step number | Mỗi Alternative Course ghi rõ "at step N" |
-| C17 | Exception has 3 parts | Trigger + response + final state |
-| C18 | Common failures covered | Timeout, invalid input, network, permission denied, concurrency |
-| C19 | Includes existing | Không tự include Use Case chưa tồn tại |
-| C20 | NFR ≠ functional | Special Requirements không trùng functional req |
-
-**Đầu ra**: Bảng `Item | Status | Note` với ✅ ❌ ⚠️.
+**Đầu ra khi viết mới:** một dòng, ví dụ "Đạt 18/20; quy ước mã và tần suất sử dụng chờ xác nhận (CĐ-1, CĐ-2)".
+**Đầu ra khi rà soát (chế độ C):** danh sách, mỗi mục ❌ hoặc ⚠️ một dòng: **tên mục**: vấn đề → đề xuất sửa.
 
 ---
 

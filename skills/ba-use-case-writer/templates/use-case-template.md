@@ -1,147 +1,63 @@
-# Mẫu đặc tả Use Case
+# Biểu mẫu Use Case
 
-Sao chép mẫu bên dưới và thay thế các placeholder `{{...}}` bằng nội dung thực tế.
-
-Yêu cầu đầu ra: 100% Tiếng Việt, chỉ giữ lại thuật ngữ chuyên ngành, tránh viết tắt.
+> **Cách dùng:** chép phần dưới đường kẻ, thay `[...]`, bỏ mục không có nội dung và mọi lời hướng dẫn. Viết tiếng Việt, chỉ giữ thuật ngữ chuyên ngành. Cách điền từng trường: [template-guide.md](../references/template-guide.md); bài mẫu: [examples.md](../references/examples.md).
+>
+> **Mã:** Use Case `UC-[mô-đun]-[số]`, quy trình thay thế `.TT.[số]`, ngoại lệ `.NL.[số]`, vấn đề mở `CĐ-[số]`.
+>
+> **Phân biệt:** quy trình thay thế là đường khác vẫn đạt mục tiêu; ngoại lệ là lỗi hoặc từ chối khiến mục tiêu chưa đạt.
 
 ---
 
-## UC-[Số]-[Số]: {{Tên Use Case}}
+## UC-[mô-đun]-[số]: [Động từ + đối tượng]
 
-| Trường | Nội dung |
-| --- | :--- |
-| **Mã định danh Use Case** | UC-[Số]-[Số] |
-| **Tên Use Case** | {{Động từ + Danh từ, ví dụ: Tạo dự án mới / Giao công việc}} |
-| **Người tạo** | {{Họ tên - Vai trò}} |
-| **Người cập nhật** | {{Họ tên - Vai trò}} |
-| **Ngày tạo** | YYYY-MM-DD |
-| **Ngày cập nhật** | YYYY-MM-DD |
-| **Tác nhân chính** | {{vai trò cụ thể, ví dụ: Quản lý dự án / Thành viên nhóm / Quản trị viên}} |
-| **Tác nhân phụ** | {{các tác nhân hỗ trợ, ví dụ: Dịch vụ xác thực / Dịch vụ thông báo / Dịch vụ lịch}} |
-| **Mô tả** | {{2-3 câu: TẠI SAO tác nhân cần thực hiện + HỆ THỐNG làm gì + KẾT QUẢ đạt được}} |
-| **Điều kiện tiên quyết** | {{1. điều kiện 1 có thể kiểm chứng được; 2. điều kiện 2; 3. ...}} |
-| **Điều kiện kết quả** | {{1. trạng thái 1 sau khi Use Case hoàn thành; 2. trạng thái 2; 3. ...}} |
-| **Mức ưu tiên** | Cao / Trung bình / Thấp - {{lý do ngắn gọn}} |
-| **Tần suất sử dụng** | {{số lần / đơn vị thời gian}}, đỉnh điểm: {{...}} |
+[2–3 câu: vì sao tác nhân cần làm, hệ thống làm gì, kết thúc với kết quả nào.]
+
+- **Tác nhân chính:** [Một vai trò cụ thể]
+- **Tác nhân phụ:** [Hệ thống hoặc người hỗ trợ]
+- **Mức ưu tiên:** [Cao / Trung bình / Thấp], [lý do]
+- **Tần suất sử dụng:** [Số lần / thời gian; lúc cao điểm]
+- **Người tạo:** [Tên, vai trò], [YYYY-MM-DD] | **Cập nhật:** [Tên], [YYYY-MM-DD]
+
+### Điều kiện tiên quyết
+
+1. [Điều kiện hệ thống kiểm tra được trước khi bắt đầu]
+
+### Điều kiện kết quả
+
+1. [Dữ liệu hoặc trạng thái đã thay đổi khi thành công]
 
 ### Quy trình chính
 
-1. {{hành động của tác nhân}}
-2. {{phản hồi của hệ thống}}
-3. {{...}}
-4. {{...}}
+1. [Tác nhân] [hành động].
+2. Hệ thống [phản hồi].
 
-### Các quy trình thay thế
+### Quy trình thay thế
 
-**UC-[Số]-[Số].TT.1:** {{tên quy trình thay thế}}
+**UC-[mô-đun]-[số].TT.1: [Tên]**. Tại bước [n], nếu [điều kiện]:
 
-- Tại bước {{số thứ tự bước}}, nếu {{điều kiện xảy ra}}:
-  - {{số thứ tự bước}}-a. {{bước thực hiện}}
-  - {{số thứ tự bước}}-b. {{bước thực hiện}}
-  - ...
-- Kết quả: quay lại bước {{số thứ tự bước trong Quy trình chính}} của Quy trình chính.
+1. [Bước thực hiện]
+2. Quay lại bước [m].
 
 ### Ngoại lệ
 
-**UC-[Số]-[Số].NL.1:** {{tên ngoại lệ}}
+**UC-[mô-đun]-[số].NL.1: [Tên]**
 
-- **Kích hoạt:** {{khi nào ngoại lệ xảy ra}}
-- **Phản hồi:** {{hệ thống xử lý như thế nào}}
-- **Trạng thái cuối:** {{trạng thái kết thúc}}
+- **Kích hoạt:** Tại bước [n], [điều kiện].
+- **Phản hồi:** [Hệ thống làm gì, người dùng thấy gì]
+- **Trạng thái cuối:** [Dữ liệu nào đổi, dữ liệu nào giữ nguyên; người dùng làm gì tiếp]
 
 ### Bao gồm
 
-- UC-[Số]-[Số]: {{tên Use Case con}} *(được gọi tại bước {{số thứ tự bước}})*
+- UC-[mô-đun]-[số]: [Tên], gọi tại bước [n]
 
 ### Yêu cầu đặc biệt
 
-- **Hiệu suất:** {{...}}
-- **Bảo mật:** {{...}}
-- **Độ tin cậy:** {{...}}
-- **Tuân thủ:** {{...}}
+- **[Hiệu suất / Bảo mật / Độ tin cậy / Tuân thủ]:** [Chỉ nhóm có căn cứ]
 
 ### Giả định
 
-1. {{giả định 1}}
-2. {{giả định 2}}
+1. [Điều đang tin là đúng nhưng chưa xác nhận]
 
-### Ghi chú và vấn đề mở
+### Vấn đề mở
 
-- [CĐ-1] {{câu hỏi cần làm rõ}} | Người phụ trách: {{...}} | Hạn: {{...}} | Giải pháp: {{...}}
-
----
-
-## Ghi chú hướng dẫn khi sử dụng
-
-### Quy tắc đặt tên cho mã định danh
-
-| Loại | Định dạng | Ví dụ |
-| --- | :--- | :--- |
-| Quy trình thay thế | UC-[Số]-[Số].TT.[Số thứ tự] | UC-02-03.TT.1 |
-| Ngoại lệ | UC-[Số]-[Số].NL.[Số thứ tự] | UC-02-03.NL.1 |
-| Ghi chú mở | CĐ-[Số] | CĐ-1, CĐ-2 |
-
-### Hướng dẫn từng trường
-
-**Mã định danh Use Case**
-: Dùng định dạng `UC-[Số]-[Số]`.
-: - Số đầu là hệ thống con.
-: - Số sau là thứ tự Use Case.
-: - Ví dụ: `UC-01-01` là Use Case số 1 trong hệ thống con số 1.
-
-**Tên Use Case**
-: Bắt đầu bằng động từ nguyên mẫu.
-: - Đúng: "Xem danh sách khóa học", "Thanh toán đơn hàng"
-: - Sai: "Danh sách khóa học" (không có động từ đứng đầu)
-: Câu hỏi gợi ý: Ai làm gì? Hành động chính là gì?
-
-**Tác nhân chính**
-: Người hoặc hệ thống khởi tạo hành động.
-: - Mỗi Use Case nên có đúng một tác nhân chính.
-: Câu hỏi gợi ý: Ai bắt đầu hành động này? Đó là người hay hệ thống bên ngoài?
-
-**Tác nhân phụ**
-: Người hoặc hệ thống mà Use Case tương tác nhưng không khởi tạo.
-: - Có thể bỏ trống nếu không có.
-: Câu hỏi gợi ý: Hệ thống cần tương tác với ai khác để hoàn thành mục tiêu?
-
-**Mô tả**
-: Trả lời ba câu hỏi:
-: - **Tại sao:** Tại sao tác nhân cần thực hiện hành động này?
-: - **Làm gì:** Hệ thống làm gì trong Use Case này?
-: - **Kết quả:** Kết quả cuối cùng là gì?
-: Câu hỏi gợi ý: Use Case này mang lại giá trị gì cho tác nhân?
-
-**Điều kiện tiên quyết**
-: Chỉ liệt kê điều kiện có thể kiểm chứng được bởi hệ thống.
-: - Không liệt kê suy đoán chủ quan.
-: - Không nhầm lẫn với Giả định.
-: Câu hỏi gợi ý: Hệ thống có thể tự kiểm tra điều kiện này trước khi bắt đầu không?
-
-**Điều kiện kết quả**
-: Mô tả trạng thái hệ thống và dữ liệu sau khi Use Case hoàn thành thành công.
-: Câu hỏi gợi ý: Làm thế nào để biết Use Case đã thành công? Dữ liệu nào thay đổi?
-
-**Quy trình chính**
-: Đánh số từng bước, xen kẽ hành động tác nhân và phản hồi hệ thống.
-: - Mỗi bước mô tả một hành động duy nhất.
-: - Không nhúng rẽ nhánh hoặc lặp trong luồng chính.
-: Câu hỏi gợi ý: Ai làm gì trước? Hệ thống phản hồi ra sao? Bước cuối cùng là gì?
-
-**Quy trình thay thế**
-: Nhánh xử lý thay thế có kế hoạch, Use Case vẫn hoàn thành mục tiêu.
-: - Ghi rõ điểm rẽ và luồng quay về Quy trình chính.
-: Câu hỏi gợi ý: Người dùng có thể chọn làm khác đi không? Có bước nào có thể bỏ qua không?
-
-**Ngoại lệ**
-: Tình huống lỗi hoặc sự cố không mong muốn, Use Case không thể hoàn thành mục tiêu.
-: Câu hỏi gợi ý: Điều gì có thể khiến Use Case thất bại? Hệ thống phản hồi ra sao?
-
-### Phân biệt Quy trình thay thế và Ngoại lệ
-
-| Tiêu chí | Quy trình thay thế | Ngoại lệ |
-| --- | :--- | :--- |
-| Bản chất | Nhánh xử lý hợp lệ, có kế hoạch | Tình huống lỗi hoặc sự cố không mong muốn |
-| Kết quả cuối | Use Case vẫn hoàn thành mục tiêu | Use Case không thể hoàn thành mục tiêu |
-| Ví dụ | Người dùng chọn địa chỉ đã lưu thay vì nhập địa chỉ mới | Hệ thống mất kết nối cơ sở dữ liệu |
-| Xử lý | Quay về Quy trình chính hoặc hoàn thành mục tiêu theo đường khác | Thông báo lỗi, ghi log, hoặc chuyển sang Use Case xử lý lỗi |
+- **CĐ-1:** [Câu hỏi] | Người trả lời: [vai trò]

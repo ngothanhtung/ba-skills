@@ -39,6 +39,8 @@ Tài liệu được người đọc lướt để ra quyết định, rồi đ�
 
 Khi yêu cầu đã rõ, tiếp tục ngay. Chỉ hỏi lại nếu chưa phân biệt được người dùng muốn nhận xét hay sửa tài liệu.
 
+Nếu PRD nguồn đã có User Story, đó là bản gốc: bổ sung, chia nhỏ hoặc sửa ngay tại đó và giữ mã, không tạo bản thứ hai vì hai bản sẽ lệch nhau. Khi người dùng muốn tệp riêng, chuyển toàn bộ story và AC sang tệp đó, rồi đề xuất để PRD chỉ giữ mã và đường dẫn. Không được sửa PRD thì nêu rõ phần cần cập nhật.
+
 **Hoàn tất khi:** xác định nhánh, tài liệu nguồn và các US/tính năng trong phạm vi.
 
 ### Bước 2: Làm rõ đầu vào và nguồn

@@ -113,12 +113,13 @@ Tạo User Story cho **mỗi FR P0 và P1**, liên kết với FR qua RTM (Secti
 
 1. **FR thuộc đợt phát hành đầu tiên:** câu story và ≥ 3 Acceptance Criteria dạng Given-When-Then: Happy Path, Edge Case/Business Rule, Error Path. Thêm AC khi còn quy tắc nguồn chưa được bao phủ, không thêm để cho đủ.
 2. **FR thuộc đợt sau:** chỉ câu story; AC viết khi đợt đó bắt đầu, vì lúc đó quy tắc mới chắc chắn. Bản chi tiết thì viết AC luôn.
-3. Chỉ đưa vào PRD câu story và AC; metadata, bảng INVEST và ghi chú để cho tài liệu User Story riêng. Vẫn dùng INVEST để tự kiểm tra.
+3. Chỉ đưa vào PRD câu story và AC; không đưa metadata, bảng INVEST và ghi chú. Vẫn dùng INVEST để tự kiểm tra.
 4. Đánh số `US-[mã]` — trùng mã FR khi có thể.
+5. Mỗi AC chỉ nằm ở một nơi. Mặc định là mục 9 của PRD; nếu nhóm đã có tài liệu User Story riêng thì mục 9 chỉ ghi mã và đường dẫn, không chép lại nội dung.
 
 Tham khảo: [user-story-template-example.md](../ba-user-story-acceptance-criteria-writer/templates/user-story-template-example.md) | [invest-criteria.md](../ba-user-story-acceptance-criteria-writer/references/invest-criteria.md)
 
-**Hoàn thành khi:** Mọi FR P0/P1 trong RTM có User Story tương ứng, mỗi US của đợt đầu có ≥ 3 AC Gherkin.
+**Hoàn thành khi:** Mọi FR P0/P1 trong RTM có User Story tương ứng, mỗi US của đợt đầu có ≥ 3 AC Gherkin, trong PRD hoặc trong tài liệu được dẫn tới.
 
 ### Bước 5: Kiểm tra chất lượng & Trình bày
 

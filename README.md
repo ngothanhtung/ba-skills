@@ -16,8 +16,8 @@ Chạy trong Claude Code:
 | Skill                                      | Dùng để                                                               |
 | ------------------------------------------ | --------------------------------------------------------------------- |
 | `ba-pd-writer`                             | Khám phá và đánh giá ý tưởng, chuẩn bị 6 đầu vào cho PRD              |
-| `ba-prd-writer`                            | Viết hoặc bổ sung PRD                                                 |
-| `ba-user-story-acceptance-criteria-writer` | Viết, rà soát, chia nhỏ User Story và Acceptance Criteria             |
+| `ba-prd-writer`                            | Viết hoặc bổ sung PRD, gồm cả User Story và AC                        |
+| `ba-user-story-acceptance-criteria-writer` | Viết User Story và AC khi không có PRD; bổ sung, chia nhỏ, rà soát    |
 | `ba-use-case-writer`                       | Viết đặc tả Use Case theo template 13 trường                           |
 | `ba-srs-writer`                            | Viết hoặc rà soát SRS                                                 |
 | `ba-test-case-writer`                      | Test case cho tester chạy tay và AI viết kịch bản tự động              |
@@ -43,7 +43,8 @@ Tài liệu mặc định được viết gọn. Cần bản dài hơn thì ghi 
 ## Trình tự: tài liệu → code → test
 
 ```text
-Ý tưởng → PRD → User Story + AC → Use Case / SRS → Test Case → Code + test tự động → Đối chiếu → Test tay
+Tính năng lớn: Ý tưởng → PRD (gồm User Story + AC) → Use Case / SRS → Test Case → Code + test tự động → Đối chiếu → Test tay
+Tính năng nhỏ: User Story + AC → Code + test tự động → Đối chiếu
 ```
 
 Ví dụ dưới đây làm tính năng huỷ lịch khám, mọi tài liệu nằm trong `docs/features/huy-lich/`. Ghi rõ nơi lưu trong yêu cầu để bước sau đọc được kết quả của bước trước.
@@ -71,11 +72,21 @@ Không cần đi đủ các bước. Bắt đầu từ tài liệu đang có và
 /ba-skills:ba-prd-writer viết PRD từ docs/features/huy-lich/discovery.md, lưu vào prd.md cùng thư mục
 ```
 
-**Bước 3. Viết User Story và AC**, chốt thế nào là làm đúng:
+**Bước 3. User Story và AC**, chốt thế nào là làm đúng.
+
+*Đã có PRD:* PRD ở bước 2 đã gồm User Story, và AC cho đợt phát hành đầu, nên thường bỏ qua bước này. Chỉ gọi skill khi cần viết AC cho đợt sau, chia nhỏ story hoặc rà soát, và cập nhật ngay trong PRD:
 
 ```text
-/ba-skills:ba-user-story-acceptance-criteria-writer viết từ docs/features/huy-lich/prd.md, lưu vào user-story.md cùng thư mục
+/ba-skills:ba-user-story-acceptance-criteria-writer viết AC cho các story đợt 2, cập nhật ngay trong docs/features/huy-lich/prd.md
 ```
+
+*Không có PRD* (tính năng nhỏ): viết thẳng từ mô tả:
+
+```text
+/ba-skills:ba-user-story-acceptance-criteria-writer bệnh nhân tự huỷ lịch khám trước 24 giờ, lưu vào docs/features/huy-lich/user-story.md
+```
+
+Mỗi AC chỉ nằm ở một tệp. Để hai bản thì khi sửa dễ lệch nhau, và AI không biết theo bản nào.
 
 **Bước 4. Viết Use Case**, khi có nhiều nhánh hoặc nhiều vai trò:
 
